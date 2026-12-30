@@ -729,10 +729,6 @@
       renderCardAppearance();
       renderSwatches();
 
-      addToggle(customPanel, "Colorir emblema do guaxinim com a cor primária", curTheme.colorizeImages !== false, (v) => {
-        broadcastTheme("apply", { colorizeImages: !!v });
-        curTheme = api.get();
-      });
       addSlider(customPanel, "Arredondamento", curTheme.radius ?? 10, 0, 18, "px", (v) => broadcastTheme("apply", { radius: v }));
       addSlider(customPanel, "Glass Blur", curTheme.blur ?? 26, 0, 36, "px", (v) => broadcastTheme("apply", { blur: v }));
       addSlider(customPanel, "Opacidade da barra", curTheme.opacity ?? 84, 45, 100, "%", (v) => broadcastTheme("apply", { opacity: v }));

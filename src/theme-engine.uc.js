@@ -172,20 +172,12 @@
     const bgRgb = hexToRgb(bgHex, [10, 10, 13]);
     const sfRgb = hexToRgb(surfaceHex, [22, 22, 27]);
     const acRgb = hexToRgb(accent, [228, 228, 231]);
-    const hsl = rgbToHsl(acRgb);
-    const hueShift = Math.round((hsl.h - 38 + 360) % 360);
-    const satBoost = Math.max(2.0, Math.min(4.8, 2.0 + (hsl.s / 100) * 2.4)).toFixed(2);
-    const colorize = mode === "color" && t.colorizeImages !== false && hsl.s > 10;
     const op = Math.max(0.45, Math.min(1, Number(t.opacity ?? 84) / 100));
     const acText = luminance(acRgb) > 0.58 ? "#09090b" : "#ffffff";
     const borderRgb = isLight ? "0, 0, 0" : "255, 255, 255";
     const textHex = isLight ? "#18181b" : "#f4f4f5";
     const mutedHex = isLight ? "#52525b" : "#a1a1aa";
     const grad = Math.max(0, Math.min(1, Number(t.dockGrad ?? 78) / 100));
-
-    const imgTint = colorize
-      ? `brightness(0.92) sepia(1) saturate(${satBoost}) hue-rotate(${hueShift}deg)`
-      : "none";
 
     return {
       "--rk-bg": bgHex,
@@ -200,7 +192,7 @@
       "--rk-text": textHex,
       "--rk-text-muted": mutedHex,
       "--rk-icon": mode === "color" ? accent : textHex,
-      "--rk-img-tint": imgTint,
+      "--rk-img-tint": "none",
       "--rk-radius": `${Math.max(0, Math.min(18, Number(t.radius ?? 10)))}px`,
       "--rk-blur": `${Math.max(0, Math.min(36, Number(t.blur ?? 26)))}px`,
       "--rk-sat": "120%",
@@ -282,7 +274,7 @@
     }
     document.documentElement.setAttribute("rkoon-theme-mode", current.mode);
     document.documentElement.setAttribute("rkoon-appearance", current.appearance);
-    document.documentElement.setAttribute("rkoon-colorize-images", current.mode === "color" && current.colorizeImages !== false ? "true" : "false");
+    document.documentElement.removeAttribute("rkoon-colorize-images");
     rootStyle.setProperty("--rkoon-dock-grad", vars["--rk-dock-grad"]);
 
     if (persist !== false) {

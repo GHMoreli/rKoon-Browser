@@ -82,7 +82,7 @@
     background-size: contain !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
-    filter: var(--rk-img-tint, none) drop-shadow(0 6px 20px rgba(0, 0, 0, 0.78)) !important;
+    filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.78)) !important;
   }
 
   .logo-and-wordmark .wordmark {
@@ -94,7 +94,7 @@
     background-position: left center !important;
     background-repeat: no-repeat !important;
     fill: transparent !important;
-    filter: var(--rk-img-tint, none) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.78)) !important;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.78)) !important;
   }
 
   /* Centered Single-Pill Frosted Glass Search Bar (zero double border) */
@@ -607,11 +607,3 @@
   a { color: #f4f4f6 !important; }
 }
 
-/* v1.2.0 — Dynamic Theme Image Colorization in internal rKoon pages */
-@-moz-document url-prefix("about:preferences") {
-  #rkoon-prefs-pane img.rkp-logo,
-  #rkoon-prefs-pane .rkp-brand-icon {
-    filter: var(--rk-img-tint, none) !important;
-    transition: filter 220ms ease !important;
-  }
-}

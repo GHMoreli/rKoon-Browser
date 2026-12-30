@@ -2036,95 +2036,9 @@ toolbarbutton.toolbarbutton-1 > .toolbarbutton-badge-stack { border-radius: calc
 
 .rkoon-pane-close-x:hover { background: rgba(239, 68, 68, 0.85) !important; }
 
-/* =====================================================================
-   v1.2.1 — Authentic Opera GX Two-Layer Architecture
-   Quiet Secondary surface + surgical Primary accent rim lines & icons
-   (ZERO heavy colored fog painted over the chrome!)
-   ===================================================================== */
-:root[rkoon-theme-mode="color"] #navigator-toolbox {
-  background-color: var(--rk-bg-alpha) !important;
-  background-image: none !important;
-  border-bottom: 1px solid var(--rk-border) !important;
-  backdrop-filter: blur(var(--rk-blur)) !important;
-}
-
-:root[rkoon-theme-mode="color"] #PersonalToolbar {
-  background-color: var(--rk-bg-alpha) !important;
-  background-image: none !important;
-  border-bottom: 1px solid var(--rk-border) !important;
-}
-
-:root[rkoon-theme-mode="color"] .tabbrowser-tab[selected="true"] .tab-background {
-  background-color: var(--rk-surface-alpha) !important;
-  background-image: none !important;
-  border: 1px solid var(--rk-accent-border) !important;
+/* Native active-tab top hairline (subtle Opera GX accent via CSS vars, zero boxy cages) */
+.tabbrowser-tab[selected="true"] .tab-background {
   box-shadow: var(--rk-tab-active-glow) !important;
-}
-
-:root[rkoon-theme-mode="color"] #urlbar[focused="true"] > #urlbar-background,
-:root[rkoon-theme-mode="color"] #urlbar[open="true"] > #urlbar-background {
-  background-color: var(--rk-surface) !important;
-  border: 1.5px solid var(--rk-accent) !important;
-  box-shadow: 0 0 0 2px var(--rk-accent-soft), 0 10px 24px rgba(0, 0, 0, 0.38) !important;
-}
-
-:root[rkoon-theme-mode="color"] #rkoon-dock-pod,
-:root[rkoon-theme-mode="color"] .rkoon-dock-group,
-:root[rkoon-theme-mode="color"] #rkoon-dock-bottom-bar {
-  background-color: var(--rk-surface-alpha) !important;
-  background-image: none !important;
-  border: 1px solid var(--rk-accent-border) !important;
-  backdrop-filter: blur(var(--rk-blur)) !important;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42) !important;
-}
-
-:root[rkoon-theme-mode="color"] .rkoon-dock-btn {
-  color: var(--rk-icon) !important;
-  fill: var(--rk-icon) !important;
-}
-
-:root[rkoon-theme-mode="color"] .rkoon-dock-btn:hover,
-:root[rkoon-theme-mode="color"] .rkoon-dock-btn.active {
-  background: var(--rk-accent-soft) !important;
-  border-color: var(--rk-accent-border) !important;
-}
-
-/* Topbar system buttons remain quiet neutral until hover */
-:root[rkoon-theme-mode="color"] #nav-bar toolbarbutton {
-  color: var(--rk-text-muted) !important;
-  fill: var(--rk-text-muted) !important;
-}
-:root[rkoon-theme-mode="color"] #nav-bar toolbarbutton:hover {
-  color: var(--rk-accent) !important;
-  fill: var(--rk-accent) !important;
-}
-
-/* Crisp surgical tint ONLY on monochrome rKoon raccoon emblems */
-:root[rkoon-theme-mode="color"][rkoon-colorize-images="true"] #rkoon-dock-logo img,
-:root[rkoon-theme-mode="color"][rkoon-colorize-images="true"] #rkoon-dock-bottom-bar .rkoon-logo-img,
-:root[rkoon-theme-mode="color"][rkoon-colorize-images="true"] #fxa-toolbar-menu-button image,
-:root[rkoon-theme-mode="color"][rkoon-colorize-images="true"] .rkoon-brand-img,
-:root[rkoon-theme-mode="color"][rkoon-colorize-images="true"] #appMenu-tabGroupsListView img,
-:root[rkoon-theme-mode="color"][rkoon-colorize-images="true"] #tab-group-editor img {
-  filter: var(--rk-img-tint, none) !important;
-  transition: filter 200ms ease !important;
-}
-
-:root[rkoon-theme-mode="color"] .rkoon-wp-header,
-:root[rkoon-theme-mode="color"] #rkoon-split-bar {
-  background-color: var(--rk-surface-alpha) !important;
-  background-image: none !important;
-  border-color: var(--rk-accent-border) !important;
-}
-
-:root[rkoon-theme-mode="color"] #rkoon-status-strip {
-  background-color: var(--rk-bg-strong) !important;
-  background-image: none !important;
-  border-top: 1px solid var(--rk-border) !important;
-}
-:root[rkoon-theme-mode="color"] #rkoon-status-strip .rkss-brand {
-  border-color: var(--rk-accent-border) !important;
-  color: var(--rk-accent) !important;
 }
 
 

@@ -2,7 +2,7 @@
 ; Build with: makensis installer/rkoon-installer.nsi
 
 !define APP_NAME "rKoon Browser"
-!define APP_VERSION "1.2.1"
+!define APP_VERSION "1.2.2"
 !define APP_PUBLISHER "rKoon Project"
 !define INSTALL_SUBDIR "rKoon Browser"
 !define ICON_PATH "..\assets\rkoon.ico"
