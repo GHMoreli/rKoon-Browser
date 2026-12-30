@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Download Security Fixture</title>
+</head>
+<body style="background:#111827;color:#e5e7eb;font-family:system-ui,sans-serif;padding:24px;">
+  <h1>Download Security Fixture</h1>
+  <p><a id="dl-exe" href="/downloads/sample.exe" download="sample.exe">Download sample.exe</a></p>
+  <p><a id="dl-txt" href="/downloads/readme.txt" download="readme.txt">Download readme.txt</a></p>
+  <p><button id="btn-dl-blob" type="button">Trigger Blob Download</button></p>
+  <p><a id="dl-data" href="data:application/octet-stream;base64,SGVsbG8gcktvb24=" download="data-payload.bin">Trigger Data Download</a></p>
+  <script>
+    document.getElementById("btn-dl-blob").addEventListener("click", () => {
+      const blob = new Blob(["rkoon-blob-payload"], { type: "application/octet-stream" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "blob-payload.txt";
+      document.body.appendChild(a);
+      a.click();
+    });
+  </script>
+</body>
+</html>

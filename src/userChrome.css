@@ -1,0 +1,2116 @@
+@import url("rkoon-vars.css");
+@import url("status-strip.css");
+@import url("security-ui.css");
+
+/* ==========================================================================
+   rKoon Browser — Variable-Driven Glassmorphism + Transparent Gradient Dock
+   + Brave-Style Multi-Tab Split View + Minimalist SVG Studio
+   ========================================================================== */
+
+:root {
+  --rkoon-wallpaper-url: url("resource://rkoon/assets/wallpaper.jpg");
+  --rkoon-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Map Firefox/Gecko chrome variables directly to live --rk-* theme vars */
+  --tab-border-radius: var(--rk-radius) !important;
+  --toolbar-bgcolor: transparent !important;
+  --lwt-accent-color: transparent !important;
+  --lwt-accent-color-inactive: transparent !important;
+  --lwt-text-color: var(--rk-text) !important;
+  --toolbar-color: var(--rk-text) !important;
+  --toolbarbutton-icon-fill: var(--rk-icon) !important;
+  --toolbarbutton-hover-background: var(--rk-hover) !important;
+  --toolbarbutton-active-background: var(--rk-accent-soft) !important;
+  --toolbox-border-bottom-color: transparent !important;
+  --chrome-content-separator-color: transparent !important;
+  --focus-outline-color: rgba(255, 255, 255, 0.16) !important;
+  --toolbar-field-background-color: rgba(255, 255, 255, 0.055) !important;
+  --toolbar-field-focus-background-color: rgba(16, 16, 20, 0.88) !important;
+  --toolbar-field-border-color: rgba(255, 255, 255, 0.04) !important;
+  --toolbar-field-focus-border-color: rgba(255, 255, 255, 0.14) !important;
+  --lwt-toolbar-field-focus: rgba(16, 16, 20, 0.88) !important;
+  --arrowpanel-background: var(--rk-bg-strong) !important;
+  --arrowpanel-color: var(--rk-text) !important;
+  --arrowpanel-border-color: var(--rk-border-strong) !important;
+  --arrowpanel-border-radius: var(--rk-radius) !important;
+  --link-color: var(--rk-accent) !important;
+  --color-accent-primary: var(--rk-accent) !important;
+  --button-bgcolor-primary: var(--rk-accent) !important;
+  --button-color-primary: var(--rk-accent-text) !important;
+  --button-background-color-primary: var(--rk-accent) !important;
+  --button-background-color-primary-hover: var(--rk-text) !important;
+  --button-text-color-primary: var(--rk-accent-text) !important;
+}
+
+/* Disable transitions cleanly if toggled off in rKoon Studio */
+:root[rkoon-no-anim] *,
+:root[rkoon-no-anim] *::before,
+:root[rkoon-no-anim] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Hide Mozilla bloat, vertical launcher rail, and duplicate AI/SmartWindow buttons
+   while keeping #sidebar-container and #sidebar-box functional for Labs sidebars! */
+#sidebar-main,
+#sidebar-launcher-splitter,
+#sidebar-button,
+#ipprotection-button,
+#firefox-view-button,
+#ai-window-toggle,
+#smartwindow-group-tabs-button,
+#smartwindow-ask-button {
+  display: none !important;
+}
+
+:root[rkoon-vault="burner"] #fxa-toolbar-menu-button,
+:root[rkoon-vault="burner"] #appMenu-fxa-label2,
+:root[rkoon-vault="burner"] #PanelUI-fxa-menu,
+:root[rkoon-private="true"] #fxa-toolbar-menu-button,
+:root[rkoon-private="true"] #appMenu-fxa-label2,
+:root[rkoon-private="true"] #PanelUI-fxa-menu {
+  display: none !important;
+}
+
+#sidebar-container:not([hidden]) {
+  display: flex !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+#sidebar-box:not([hidden]) {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Replace Firefox/Nightly favicon inside New Tab tabs with rKoon raccoon icon */
+.tabbrowser-tab[image*="chrome://branding/"] .tab-icon-image,
+.tabbrowser-tab[image*="icon32.png"] .tab-icon-image,
+.tabbrowser-tab[image*="firefox-logo"] .tab-icon-image {
+  content: url("resource://rkoon/assets/rkoon-icon.png") !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* DarKoon icon in private windows */
+:root[rkoon-private="true"] .tabbrowser-tab[image*="privatebrowsing"] .tab-icon-image,
+:root[rkoon-private="true"] .tabbrowser-tab[image*="chrome://branding/"] .tab-icon-image {
+  content: url("resource://rkoon/assets/darkoon-icon.png") !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+:root,
+#main-window,
+#navigator-toolbox,
+#TabsToolbar,
+#titlebar,
+#nav-bar,
+#PersonalToolbar {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#main-window {
+  background-color: var(--rk-bg-alpha) !important;
+  color: var(--rk-text) !important;
+  border: none !important;
+  outline: none !important;
+}
+
+/* Windows 11 Mica/Glass header — ZERO harsh white lines/borders */
+#navigator-toolbox {
+  background: var(--rk-bg-glass) !important;
+  backdrop-filter: blur(var(--rk-blur)) saturate(135%) !important;
+  border: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* Seamless full-bleed wallpaper extended behind top bars + dock on New Tab */
+:root[rkoon-newtab="true"] #main-window,
+:root[rkoon-newtab="true"] #browser {
+  background-image: var(--rkoon-wallpaper-url) !important;
+  background-size: cover !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+  background-color: var(--rk-bg) !important;
+}
+
+:root[rkoon-newtab="true"] #navigator-toolbox {
+  background: rgba(8, 8, 11, 0.42) !important;
+  backdrop-filter: blur(calc(var(--rk-blur) + 4px)) saturate(140%) !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+:root[rkoon-newtab="true"] #tabbrowser-tabbox,
+:root[rkoon-newtab="true"] #tabbrowser-tabpanels,
+:root[rkoon-newtab="true"] #tabbrowser-tabpanels browser {
+  background: transparent !important;
+}
+
+/* ---- Floating Tabs ---- */
+.tabbrowser-tab {
+  padding-inline: 2px !important;
+}
+
+.tab-background {
+  border-radius: var(--rk-radius) !important;
+  margin-block: 4px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  transition: background-color 150ms var(--rkoon-ease), border-color 150ms var(--rkoon-ease), box-shadow 150ms var(--rkoon-ease) !important;
+}
+
+.tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected="true"]):not([selected]) {
+  background: var(--rk-hover) !important;
+  border-color: transparent !important;
+}
+
+.tabbrowser-tab[selected] .tab-background,
+.tab-background[selected="true"],
+.tab-background[selected] {
+  background: rgba(255, 255, 255, 0.095) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+.tabbrowser-tab[rkoon-in-split="true"] .tab-background {
+  border-bottom: 2px solid var(--rk-accent) !important;
+}
+
+.tab-label {
+  color: var(--rk-text-muted) !important;
+  font-weight: 500 !important;
+}
+
+.tabbrowser-tab[selected] .tab-label,
+.tabbrowser-tab[selected="true"] .tab-label {
+  color: var(--rk-text) !important;
+  font-weight: 600 !important;
+}
+
+.tab-close-button {
+  border-radius: 6px !important;
+  color: var(--rk-text-muted) !important;
+}
+
+.tab-close-button:hover {
+  background: var(--rk-hover) !important;
+  color: var(--rk-text) !important;
+}
+
+.tabbrowser-tab::after,
+.tabbrowser-tab::before {
+  display: none !important;
+}
+
+.titlebar-buttonbox-container,
+.titlebar-button {
+  color: var(--rk-text) !important;
+}
+.titlebar-button:hover {
+  background-color: var(--rk-hover) !important;
+}
+
+/* ---- URL Bar ---- */
+#nav-bar {
+  padding-inline: 8px !important;
+  padding-block: 3px !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.urlbar-background,
+#urlbar-background {
+  background: rgba(255, 255, 255, 0.055) !important;
+  backdrop-filter: blur(22px) saturate(130%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.045) !important;
+  border-radius: var(--rk-radius) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  transition: background-color 150ms var(--rkoon-ease), border-color 150ms var(--rkoon-ease), box-shadow 150ms var(--rkoon-ease) !important;
+}
+
+#urlbar:hover > .urlbar-background,
+#urlbar:hover > #urlbar-background {
+  background: rgba(255, 255, 255, 0.075) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+#urlbar[focused] > .urlbar-background,
+#urlbar[open] > .urlbar-background,
+#urlbar[focused="true"] > #urlbar-background,
+#urlbar[open] > #urlbar-background {
+  background: var(--rk-bg-strong) !important;
+  border: 1px solid var(--rk-accent-border) !important;
+  box-shadow: 0 0 0 2px var(--rk-accent-soft), 0 10px 28px rgba(0, 0, 0, 0.40) !important;
+}
+
+#urlbar-input,
+.urlbar-input {
+  color: var(--rk-text) !important;
+}
+
+.urlbarView-row {
+  border-radius: calc(var(--rk-radius) - 2px) !important;
+  margin-inline: 4px !important;
+}
+
+.urlbarView-row:hover,
+.urlbarView-row[selected] {
+  background: var(--rk-accent-soft) !important;
+}
+
+/* ---- Bookmarks Toolbar ---- */
+#PersonalToolbar {
+  padding-inline: 10px !important;
+  padding-block: 2px 5px !important;
+  min-height: 28px !important;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+#PersonalToolbar .bookmark-item {
+  border-radius: calc(var(--rk-radius) - 3px) !important;
+  padding: 3px 10px !important;
+  margin-inline: 3px !important;
+  color: var(--rk-text) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  border: 1px solid transparent !important;
+  transition: background-color 140ms var(--rkoon-ease), border-color 140ms var(--rkoon-ease) !important;
+}
+
+#PersonalToolbar .bookmark-item:hover {
+  background: rgba(255, 255, 255, 0.075) !important;
+  border-color: transparent !important;
+  color: var(--rk-text) !important;
+}
+
+#PersonalToolbar .bookmark-item[open="true"] {
+  background: var(--rk-accent-soft) !important;
+  border-color: var(--rk-accent-border) !important;
+}
+
+/* ==========================================================================
+   Unified Flexible Sidebar: Floating Overlay | Fixed Left/Right | Bottom OS Dock
+   Uses CSS flex order (ZERO DOM reparenting -> live web panels never reload!)
+   ========================================================================== */
+#browser {
+  position: relative !important;
+  display: flex !important;
+}
+
+/* Default flex order: LEFT fixed sidebar */
+#rkoon-dock-hotspot { order: 0 !important; }
+#rkoon-dock { order: 1 !important; }
+#sidebar-box { order: 4 !important; }
+#sidebar-splitter { order: 5 !important; }
+#tabbrowser-tabbox { order: 6 !important; flex: 1 1 auto !important; min-width: 0 !important; }
+#ai-window-splitter { order: 7 !important; }
+#ai-window-box { order: 8 !important; }
+
+/* RIGHT fixed sidebar: pure CSS order swap -> ZERO reloads! */
+:root[rkoon-dock-side="right"] #rkoon-dock-hotspot { order: 20 !important; }
+:root[rkoon-dock-side="right"] #rkoon-dock { order: 19 !important; }
+
+/* Edge hover hotspot (only in floating lateral mode) */
+#rkoon-dock-hotspot {
+  display: none !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: var(--rkoon-trigger-width, 12px) !important;
+  z-index: 64 !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding-inline: 2px !important;
+  cursor: pointer !important;
+}
+:root[rkoon-dock-side="right"] #rkoon-dock-hotspot {
+  left: auto !important;
+  right: 0 !important;
+  justify-content: flex-end !important;
+}
+:root[rkoon-dock-mode="floating"] #rkoon-dock-hotspot {
+  display: flex !important;
+}
+.rkoon-hotspot-grip {
+  width: 3px !important;
+  height: 52px !important;
+  border-radius: 999px !important;
+  background: var(--rk-accent) !important;
+  opacity: 0.28 !important;
+  transition: opacity 150ms var(--rkoon-ease), height 150ms var(--rkoon-ease) !important;
+}
+#rkoon-dock-hotspot:hover .rkoon-hotspot-grip { opacity: 0.8 !important; height: 78px !important; }
+:root[rkoon-dock-mode="floating"][rkoon-dock-open="true"] #rkoon-dock-hotspot { pointer-events: none !important; }
+:root[rkoon-dock-mode="floating"][rkoon-dock-open="true"] .rkoon-hotspot-grip { opacity: 0 !important; }
+
+/* Completely disabled mode */
+:root[rkoon-dock-mode="disabled"] #rkoon-dock,
+:root[rkoon-dock-mode="disabled"] #rkoon-dock-hotspot,
+:root[rkoon-dock-mode="disabled"] .rkoon-wp-instance {
+  display: none !important;
+}
+
+/* Base Lateral Dock */
+#rkoon-dock {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: var(--rk-dock-width) !important;
+  min-width: var(--rk-dock-width) !important;
+  max-width: var(--rk-dock-width) !important;
+  padding: 10px 6px 8px 6px !important;
+  gap: 8px !important;
+  background: transparent !important;
+  border: none !important;
+  box-sizing: border-box !important;
+  user-select: none !important;
+  z-index: 65 !important;
+  overflow: visible !important;
+  transition: transform 200ms var(--rkoon-ease), opacity 160ms var(--rkoon-ease) !important;
+}
+
+/* Floating Lateral Mode: overlays webpage WITHOUT resizing it */
+:root[rkoon-dock-mode="floating"] #rkoon-dock {
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  transform: translateX(-100%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+:root[rkoon-dock-mode="floating"][rkoon-dock-side="right"] #rkoon-dock {
+  left: auto !important;
+  right: 0 !important;
+  transform: translateX(100%) !important;
+}
+:root[rkoon-dock-mode="floating"][rkoon-dock-open="true"] #rkoon-dock {
+  transform: translateX(0) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* OS-Style Bottom Dock Mode */
+:root[rkoon-dock-mode="bottom"] #rkoon-dock {
+  position: absolute !important;
+  bottom: 12px !important;
+  left: 50% !important;
+  right: auto !important;
+  top: auto !important;
+  transform: translateX(-50%) !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: calc(100% - 24px) !important;
+  height: 48px !important;
+  padding: 5px 8px !important;
+  gap: 6px !important;
+  background: var(--rk-bg-strong) !important;
+  backdrop-filter: blur(var(--rk-blur)) saturate(120%) !important;
+  border: 1px solid var(--rk-border-strong) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+:root[rkoon-dock-mode="bottom"] #rkoon-dock::before,
+:root[rkoon-dock-mode="bottom"] .rkoon-dock-notch {
+  display: none !important;
+}
+:root[rkoon-dock-mode="bottom"] #rkoon-dock-groups {
+  flex-direction: row !important;
+  width: auto !important;
+  flex: 0 1 auto !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  padding-block: 0 !important;
+  gap: 6px !important;
+}
+:root[rkoon-dock-mode="bottom"] .rkoon-dock-group {
+  flex-direction: row !important;
+  width: auto !important;
+  padding: 2px 5px !important;
+  gap: 3px !important;
+  background: transparent !important;
+  border: none !important;
+  border-right: 1px solid var(--rk-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+:root[rkoon-dock-mode="bottom"] .rkoon-dock-footer {
+  flex-direction: row !important;
+  width: auto !important;
+}
+:root[rkoon-dock-mode="bottom"] .rkoon-dock-btn {
+  width: 34px !important;
+  height: 34px !important;
+}
+:root[rkoon-dock-mode="bottom"] .rkoon-dock-btn:hover {
+  transform: translateY(-4px) scale(1.12) !important;
+}
+:root[rkoon-dock-mode="bottom"] .rkoon-dock-btn.active {
+  box-shadow: inset 0 -2.5px 0 var(--rk-accent) !important;
+}
+:root[rkoon-dock-mode="bottom"] .rkoon-dock-btn.loaded::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: 1px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 4px !important;
+  height: 4px !important;
+  border-radius: 999px !important;
+  background: var(--rk-accent) !important;
+  opacity: 0.75 !important;
+}
+:root[rkoon-dock-mode="bottom"] #rkoon-notes,
+:root[rkoon-dock-mode="bottom"] #rkoon-studio {
+  left: 50% !important;
+  right: auto !important;
+  top: 90px !important;
+  bottom: 72px !important;
+  transform: translateX(-50%) !important;
+}
+
+/* Hover tooltip above Bottom Dock buttons */
+:root[rkoon-dock-mode="bottom"] .rkoon-dock-btn[data-tooltip]:hover::before {
+  content: attr(data-tooltip) !important;
+  position: absolute !important;
+  bottom: 42px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  background: var(--rk-bg-strong) !important;
+  border: 1px solid var(--rk-border-strong) !important;
+  color: var(--rk-text) !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Unread / Activity Badges on dock icons */
+.rkoon-dock-badge {
+  position: absolute !important;
+  top: 1px !important;
+  right: 1px !important;
+  min-width: 14px !important;
+  height: 14px !important;
+  padding: 0 3px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 999px !important;
+  background: var(--rk-accent) !important;
+  color: var(--rk-accent-text) !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  pointer-events: none !important;
+}
+.rkoon-dock-badge.dot {
+  min-width: 7px !important;
+  width: 7px !important;
+  height: 7px !important;
+  padding: 0 !important;
+  top: 3px !important;
+  right: 3px !important;
+}
+
+#rkoon-dock::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: 195px !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+  opacity: var(--rk-dock-grad) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--rk-vignette-rgb), 0.90) 0%,
+    rgba(var(--rk-vignette-rgb), 0.65) 28%,
+    rgba(var(--rk-vignette-rgb), 0.34) 56%,
+    rgba(var(--rk-vignette-rgb), 0.11) 80%,
+    rgba(var(--rk-vignette-rgb), 0) 100%
+  ) !important;
+  transition: opacity 180ms var(--rkoon-ease) !important;
+}
+
+:root[rkoon-dock-side="right"] #rkoon-dock::before {
+  left: auto !important;
+  right: 0 !important;
+  background: linear-gradient(
+    270deg,
+    rgba(var(--rk-vignette-rgb), 0.90) 0%,
+    rgba(var(--rk-vignette-rgb), 0.65) 28%,
+    rgba(var(--rk-vignette-rgb), 0.34) 56%,
+    rgba(var(--rk-vignette-rgb), 0.11) 80%,
+    rgba(var(--rk-vignette-rgb), 0) 100%
+  ) !important;
+}
+
+:root[rkoon-dock-side="right"] #rkoon-notes,
+:root[rkoon-dock-side="right"] #rkoon-studio {
+  left: auto !important;
+  right: calc(var(--rk-dock-width) + 8px) !important;
+}
+
+:root[rkoon-dock-side="right"] .rkoon-dock-notch {
+  display: none !important;
+}
+
+/* Nav-bar Shield, Private & Split Buttons + Private Window Identity */
+.rkoon-nav-btn {
+  appearance: none !important;
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  margin-inline: 2px !important;
+  margin-block: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  color: var(--rk-icon) !important;
+  cursor: pointer !important;
+  line-height: 1 !important;
+  transition: background-color 140ms var(--rkoon-ease), border-color 140ms var(--rkoon-ease) !important;
+}
+.rkoon-nav-btn:hover { background: var(--rk-hover) !important; color: var(--rk-text) !important; }
+.rkoon-nav-btn.active { background: var(--rk-accent-soft) !important; border-color: var(--rk-accent-border) !important; color: var(--rk-accent) !important; }
+.rkoon-nav-btn.shield-off { opacity: 0.48 !important; }
+.rkoon-shield-ico, .rkoon-ico-wrap { display: inline-flex !important; align-items: center !important; justify-content: center !important; }
+
+#rkoon-shield-count {
+  position: absolute !important;
+  top: 0 !important;
+  right: -2px !important;
+  min-width: 13px !important;
+  height: 13px !important;
+  padding: 0 3px !important;
+  border-radius: 999px !important;
+  background: var(--rk-accent) !important;
+  color: var(--rk-accent-text) !important;
+  font-size: 8.5px !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#rkoon-shield-count[hidden] { display: none !important; }
+
+#rkoon-private-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: 24px !important;
+  padding: 0 9px !important;
+  margin-inline: 4px !important;
+  border-radius: 999px !important;
+  background: var(--rk-accent) !important;
+  color: var(--rk-accent-text) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+}
+:root[rkoon-private="true"] #navigator-toolbox {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* rKoon Shield Popover Panel */
+#rkoon-shield-panel {
+  position: fixed !important;
+  width: 300px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 12px 14px !important;
+  background: var(--rk-bg-strong) !important;
+  backdrop-filter: blur(var(--rk-blur)) !important;
+  border: 1px solid var(--rk-border-strong) !important;
+  border-radius: calc(var(--rk-radius) + 2px) !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62) !important;
+  color: var(--rk-text) !important;
+  z-index: 10000 !important;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+#rkoon-shield-panel[hidden] { display: none !important; }
+.rksh-head { display: flex !important; align-items: flex-start !important; justify-content: space-between !important; gap: 8px !important; }
+.rksh-title { font-size: 13px !important; font-weight: 700 !important; color: var(--rk-text) !important; }
+.rksh-host { font-size: 11px !important; color: var(--rk-text-muted) !important; }
+.rksh-toggle-card { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; padding: 9px 10px !important; border-radius: 9px !important; background: var(--rk-surface-alpha) !important; border: 1px solid var(--rk-border) !important; }
+.rksh-state { font-size: 12px !important; font-weight: 700 !important; }
+.rksh-sub { font-size: 10.5px !important; color: var(--rk-text-muted) !important; }
+.rksh-stats { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; }
+.rksh-stat { display: flex !important; flex-direction: column !important; align-items: center !important; padding: 8px !important; border-radius: 8px !important; background: var(--rk-surface-alpha) !important; border: 1px solid var(--rk-border) !important; }
+.rksh-num { font-size: 18px !important; font-weight: 700 !important; color: var(--rk-text) !important; }
+.rksh-lbl { font-size: 10px !important; color: var(--rk-text-muted) !important; }
+.rksh-sec { display: flex !important; flex-direction: column !important; gap: 5px !important; }
+.rksh-list { max-height: 82px !important; overflow-y: auto !important; display: flex !important; flex-direction: column !important; gap: 2px !important; padding: 5px 7px !important; border-radius: 7px !important; background: rgba(0, 0, 0, 0.25) !important; }
+.rksh-dom { font-family: ui-monospace, Consolas, monospace !important; font-size: 10.5px !important; color: var(--rk-text-muted) !important; }
+.rksh-perms { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 4px !important; }
+.rksh-perm-btn { appearance: none !important; padding: 5px 6px !important; border-radius: 6px !important; background: var(--rk-surface-alpha) !important; border: 1px solid var(--rk-border) !important; color: var(--rk-text-muted) !important; font-size: 10px !important; cursor: pointer !important; text-align: left !important; }
+.rksh-perm-btn.allow { border-color: var(--rk-accent-border) !important; color: var(--rk-text) !important; }
+.rksh-perm-btn.deny { background: var(--rk-accent-soft) !important; color: var(--rk-text) !important; text-decoration: line-through !important; }
+
+/* Split View tab pickers inside #rkoon-split-bar */
+.rkoon-sb-select {
+  appearance: none !important;
+  max-width: 118px !important;
+  height: 22px !important;
+  padding: 0 7px !important;
+  background: var(--rk-surface-alpha) !important;
+  border: 1px solid var(--rk-border) !important;
+  border-radius: 999px !important;
+  color: var(--rk-text) !important;
+  font-size: 11px !important;
+  outline: none !important;
+  cursor: pointer !important;
+}
+.rkoon-sb-select option { background: var(--rk-bg) !important; color: var(--rk-text) !important; }
+
+/* Toast notification pill */
+#rkoon-toast {
+  position: fixed !important;
+  bottom: 68px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  padding: 8px 16px !important;
+  border-radius: 999px !important;
+  background: var(--rk-bg-strong) !important;
+  backdrop-filter: blur(var(--rk-blur)) !important;
+  border: 1px solid var(--rk-border-strong) !important;
+  color: var(--rk-text) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+  z-index: 10001 !important;
+  pointer-events: none !important;
+}
+#rkoon-toast[hidden] { display: none !important; }
+
+:root:not([rkoon-newtab="true"]) #rkoon-dock {
+  background: var(--rk-bg-alpha) !important;
+  border-right: 1px solid var(--rk-border) !important;
+}
+
+:root:not([rkoon-newtab="true"]) #rkoon-dock::before {
+  width: 68px !important;
+  opacity: calc(var(--rk-dock-grad) * 0.35) !important;
+}
+
+.rkoon-dock-notch {
+  display: none !important;
+}
+
+#rkoon-dock-groups {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+  padding-block: 4px !important;
+}
+
+#rkoon-dock-groups::-webkit-scrollbar {
+  display: none !important;
+}
+
+.rkoon-dock-group {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: calc(var(--rk-dock-width) - 14px) !important;
+  padding: 4px 0 !important;
+  gap: 2px !important;
+  background: var(--rk-surface-alpha) !important;
+  backdrop-filter: blur(var(--rk-blur)) saturate(110%) !important;
+  border: 1px solid var(--rk-border) !important;
+  border-radius: var(--rk-radius) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38) !important;
+  box-sizing: border-box !important;
+  transition: border-color 160ms var(--rkoon-ease) !important;
+}
+
+.rkoon-dock-group:hover {
+  border-color: var(--rk-border-strong) !important;
+}
+
+.rkoon-dock-btn {
+  appearance: none !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: calc(var(--rk-radius) - 2px) !important;
+  color: var(--rk-icon) !important;
+  cursor: pointer !important;
+  transition: background-color 150ms var(--rkoon-ease), color 150ms var(--rkoon-ease), transform 150ms var(--rkoon-ease) !important;
+}
+
+.rkoon-dock-btn:hover {
+  background: var(--rk-hover) !important;
+  color: var(--rk-text) !important;
+  transform: scale(1.08) !important;
+}
+
+.rkoon-dock-btn:active {
+  transform: scale(0.95) !important;
+}
+
+.rkoon-dock-btn.active {
+  background: var(--rk-accent-soft) !important;
+  color: var(--rk-accent) !important;
+  box-shadow: inset 2.5px 0 0 var(--rk-accent) !important;
+}
+
+.rkoon-brand-img {
+  width: 24px !important;
+  height: 24px !important;
+  object-fit: contain !important;
+}
+
+.rkoon-dock-favicon {
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 4px !important;
+  filter: grayscale(1) brightness(1.15) contrast(1.05) !important;
+  opacity: 0.9 !important;
+}
+
+.rkoon-dock-letter {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--rk-border-strong) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--rk-text) !important;
+}
+
+.rkoon-dock-footer {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+/* ==========================================================================
+   Brave-Style Multi-Tab Split View
+   ========================================================================== */
+#tabbrowser-tabbox {
+  position: relative !important;
+}
+
+#tabbrowser-tabbox[rkoon-split-active="true"] {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#tabbrowser-tabpanels {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+#tabbrowser-tabpanels[rkoon-split="true"],
+#tabbrowser-tabpanels[rkoon-split="true"][splitview] {
+  display: grid !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  background: var(--rk-bg) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="horizontal"][rkoon-split-count="2"] {
+  grid-template-columns: minmax(0, var(--rkoon-split-r1, 50fr)) minmax(0, var(--rkoon-split-r2, 50fr)) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="vertical"][rkoon-split-count="2"] {
+  grid-template-rows: minmax(0, var(--rkoon-split-r1, 50fr)) minmax(0, var(--rkoon-split-r2, 50fr)) !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="horizontal"][rkoon-split-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="horizontal"][rkoon-split-count="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="vertical"][rkoon-split-count="3"] {
+  grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="vertical"][rkoon-split-count="4"] {
+  grid-template-rows: repeat(4, minmax(0, 1fr)) !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="grid"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+}
+
+#tabbrowser-tabpanels[rkoon-split="true"] > :not(.rkoon-split-pane):not(#rkoon-split-resizer):not(#rkoon-split-drop-overlay) {
+  display: none !important;
+}
+
+#tabbrowser-tabpanels > #rkoon-split-resizer,
+#tabbrowser-tabpanels > #rkoon-split-drop-overlay {
+  -moz-subtree-hidden-only-visually: 0 !important;
+  visibility: visible !important;
+  grid-area: unset !important;
+}
+
+#tabbrowser-tabpanels[rkoon-split="true"] > .rkoon-split-pane,
+#tabbrowser-tabpanels[rkoon-split="true"] > .rkoon-split-pane.split-view-panel,
+#tabbrowser-tabpanels[rkoon-split="true"] > .rkoon-split-pane.browserSidebarContainer {
+  grid-area: auto;
+  inset: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 1 !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  flex: unset !important;
+  order: unset !important;
+  -moz-subtree-hidden-only-visually: 0 !important;
+  box-sizing: border-box !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="horizontal"] > .rkoon-split-pane[rkoon-pane-idx="0"] {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="horizontal"] > .rkoon-split-pane[rkoon-pane-idx="1"] {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="horizontal"] > .rkoon-split-pane[rkoon-pane-idx="2"] {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="horizontal"] > .rkoon-split-pane[rkoon-pane-idx="3"] {
+  grid-column: 4 !important;
+  grid-row: 1 !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="vertical"] > .rkoon-split-pane[rkoon-pane-idx="0"] {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="vertical"] > .rkoon-split-pane[rkoon-pane-idx="1"] {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="vertical"] > .rkoon-split-pane[rkoon-pane-idx="2"] {
+  grid-column: 1 !important;
+  grid-row: 3 !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"][rkoon-split-mode="vertical"] > .rkoon-split-pane[rkoon-pane-idx="3"] {
+  grid-column: 1 !important;
+  grid-row: 4 !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"] > .rkoon-split-pane > .browserContainer,
+#tabbrowser-tabpanels[rkoon-split="true"] > .rkoon-split-pane .browserStack,
+#tabbrowser-tabpanels[rkoon-split="true"] > .rkoon-split-pane browser {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+.tabbrowser-tab[rkoon-drop-target="true"] .tab-background {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1.5px dashed rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08) !important;
+}
+
+#tabbrowser-tabpanels[rkoon-split="true"] address-footer,
+.split-view-splitter {
+  display: none !important;
+}
+#tabbrowser-tabpanels[rkoon-split="true"] > .rkoon-split-pane[rkoon-split-active="true"] {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: none !important;
+}
+
+#rkoon-split-resizer {
+  position: absolute !important;
+  z-index: 40 !important;
+  background: transparent !important;
+  border-radius: 3px !important;
+}
+#rkoon-split-resizer[hidden] { display: none !important; }
+#rkoon-split-resizer[data-mode="horizontal"] { cursor: ew-resize !important; }
+#rkoon-split-resizer[data-mode="vertical"] { cursor: ns-resize !important; }
+#rkoon-split-resizer:hover,
+:root[rkoon-split-dragging] #rkoon-split-resizer {
+  background: var(--rk-accent-border) !important;
+}
+
+#rkoon-split-bar {
+  order: -1 !important;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  align-self: center !important;
+  height: 28px !important;
+  flex: 0 0 28px !important;
+  margin: 4px 4px 0 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  padding: 2px 6px !important;
+  background: var(--rk-bg-strong) !important;
+  backdrop-filter: blur(var(--rk-blur)) !important;
+  border: 1px solid var(--rk-border-strong) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+  z-index: 50 !important;
+  opacity: 1 !important;
+  box-sizing: border-box !important;
+}
+#rkoon-split-bar[hidden] { display: none !important; }
+
+.rkoon-sb-btn {
+  appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  padding: 0 4px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 999px !important;
+  color: var(--rk-icon) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+.rkoon-sb-btn:hover:not(:disabled) { background: var(--rk-hover) !important; color: var(--rk-text) !important; }
+.rkoon-sb-btn.active { background: var(--rk-accent-soft) !important; color: var(--rk-accent) !important; }
+.rkoon-sb-btn:disabled { opacity: 0.35 !important; }
+.rkoon-sb-sep { width: 1px !important; height: 14px !important; background: var(--rk-border) !important; margin-inline: 2px !important; }
+
+/* ==========================================================================
+   Multi-Instance Draggable & Multi-Pin Web Panels, Quick Notes & rKoon Studio
+   ========================================================================== */
+.rkoon-wp-instance {
+  position: fixed !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 260px !important;
+  min-height: 220px !important;
+  background: var(--rk-bg-strong) !important;
+  backdrop-filter: blur(var(--rk-blur)) !important;
+  border: 1px solid var(--rk-border-strong) !important;
+  border-radius: calc(var(--rk-radius) + 2px) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.58) !important;
+  color: var(--rk-text) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+.rkoon-wp-instance[hidden] { display: none !important; }
+.rkoon-wp-instance.focused {
+  border-color: var(--rk-accent-border) !important;
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.7) !important;
+}
+.rkoon-wp-instance[data-pin-mode="edge"] {
+  border-radius: var(--rk-radius) !important;
+}
+
+.rkoon-wp-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 5px !important;
+  height: 25px !important;
+  min-height: 25px !important;
+  max-height: 25px !important;
+  padding: 0 6px !important;
+  background: var(--rk-surface-alpha) !important;
+  border-bottom: 1px solid var(--rk-border) !important;
+  color: var(--rk-text) !important;
+  cursor: move !important;
+  user-select: none !important;
+  box-sizing: border-box !important;
+}
+
+.rkoon-wp-title {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--rk-text) !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.rkoon-wp-pin-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  padding: 1px !important;
+  border-radius: 6px !important;
+  background: rgba(0, 0, 0, 0.28) !important;
+  border: 1px solid var(--rk-border) !important;
+  flex: 0 0 auto !important;
+}
+.rkoon-wp-pin-opt {
+  appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 17px !important;
+  padding: 0 5px !important;
+  border: none !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: var(--rk-text-muted) !important;
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+.rkoon-wp-pin-opt:hover { background: var(--rk-hover) !important; color: var(--rk-text) !important; }
+.rkoon-wp-pin-opt.active { background: var(--rk-accent-soft) !important; color: var(--rk-accent) !important; }
+
+.rkoon-wp-actions { display: flex !important; align-items: center !important; gap: 1px !important; flex: 0 0 auto !important; }
+.rkoon-wp-btn {
+  appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 20px !important;
+  height: 20px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 5px !important;
+  color: var(--rk-text-muted) !important;
+  cursor: pointer !important;
+}
+.rkoon-wp-btn:hover { background: var(--rk-hover) !important; color: var(--rk-text) !important; }
+
+.rkoon-wp-stack {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.rkoon-wp-resize-handle {
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 14px !important;
+  height: 14px !important;
+  cursor: nwse-resize !important;
+  z-index: 15 !important;
+  background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.22) 64%, transparent 64%, transparent 76%, rgba(255, 255, 255, 0.30) 76%) !important;
+}
+
+:root[rkoon-wp-dragging="true"] .rkoon-wp-stack,
+:root[rkoon-wp-dragging="true"] #tabbrowser-tabpanels {
+  pointer-events: none !important;
+}
+
+#sidebar-box {
+  background: var(--rk-bg-strong) !important;
+  backdrop-filter: blur(var(--rk-blur)) !important;
+  border-right: 1px solid var(--rk-border) !important;
+  color: var(--rk-text) !important;
+  min-width: 260px !important;
+}
+#sidebar-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  height: 32px !important;
+  padding: 0 10px 0 14px !important;
+  background: var(--rk-surface-alpha) !important;
+  border-bottom: 1px solid var(--rk-border) !important;
+  color: var(--rk-text) !important;
+}
+
+#rkoon-notes,
+#rkoon-studio {
+  position: fixed !important;
+  left: calc(var(--rk-dock-width) + 8px) !important;
+  top: 86px !important;
+  bottom: 14px !important;
+  width: 360px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: var(--rk-bg-strong) !important;
+  backdrop-filter: blur(var(--rk-blur)) saturate(110%) !important;
+  border: 1px solid var(--rk-border-strong) !important;
+  border-radius: var(--rk-radius) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.56) !important;
+  color: var(--rk-text) !important;
+  z-index: 9999 !important;
+  overflow: hidden !important;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+#rkoon-notes[hidden], #rkoon-studio[hidden] { display: none !important; }
+
+.rkoon-notes-area {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  padding: 12px 14px !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  resize: none !important;
+  color: var(--rk-text) !important;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace !important;
+  font-size: 12.5px !important;
+  line-height: 1.55 !important;
+  box-sizing: border-box !important;
+}
+
+.rkoon-mgr-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 11px 14px !important;
+  border-bottom: 1px solid var(--rk-border) !important;
+}
+.rkoon-mgr-title { font-size: 13px !important; font-weight: 700 !important; color: var(--rk-text) !important; }
+
+.rkoon-studio-tabs { display: flex !important; gap: 4px !important; padding: 8px 12px 0 12px !important; }
+.rkoon-studio-tab {
+  appearance: none !important;
+  flex: 1 !important;
+  height: 29px !important;
+  background: var(--rk-surface-alpha) !important;
+  border: 1px solid var(--rk-border) !important;
+  border-radius: calc(var(--rk-radius) - 3px) !important;
+  color: var(--rk-text-muted) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+.rkoon-studio-tab.active {
+  background: var(--rk-accent-soft) !important;
+  border-color: var(--rk-accent-border) !important;
+  color: var(--rk-text) !important;
+}
+
+.rkoon-mgr-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 11px !important;
+  padding: 12px 14px !important;
+  overflow-y: auto !important;
+  flex: 1 1 auto !important;
+}
+.rkoon-mgr-section { display: flex !important; flex-direction: column !important; gap: 6px !important; }
+.rkoon-mgr-label {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: var(--rk-text-muted) !important;
+}
+.rkoon-status {
+  padding: 8px 10px !important;
+  border-radius: 8px !important;
+  background: var(--rk-surface-alpha) !important;
+  border: 1px solid var(--rk-border) !important;
+  font-size: 11px !important;
+  color: var(--rk-text) !important;
+}
+.rkoon-hint { font-size: 11px !important; color: var(--rk-text-muted) !important; line-height: 1.4 !important; }
+.rkoon-slider-label { font-size: 11px !important; color: var(--rk-text) !important; }
+.rkoon-slider { width: 100% !important; accent-color: var(--rk-accent) !important; }
+.rkoon-check-row { display: flex !important; align-items: center !important; gap: 8px !important; font-size: 11.5px !important; color: var(--rk-text) !important; cursor: pointer !important; }
+.rkoon-mgr-row { display: flex !important; gap: 6px !important; align-items: center !important; }
+
+.rkoon-mgr-input,
+.rkoon-mgr-select,
+.rkoon-svg-input {
+  appearance: none !important;
+  width: 100% !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding: 0 9px !important;
+  background: var(--rk-surface-alpha) !important;
+  border: 1px solid var(--rk-border) !important;
+  border-radius: 7px !important;
+  color: var(--rk-text) !important;
+  font-size: 12px !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+}
+.rkoon-mgr-input, .rkoon-mgr-select { height: 30px !important; }
+.rkoon-svg-input { height: 64px !important; padding: 7px 9px !important; font-family: ui-monospace, Consolas, monospace !important; font-size: 11px !important; resize: vertical !important; }
+.rkoon-mgr-input:focus, .rkoon-mgr-select:focus, .rkoon-svg-input:focus { border-color: var(--rk-accent-border) !important; }
+.rkoon-mgr-select option { background: var(--rk-bg) !important; color: var(--rk-text) !important; }
+
+.rkoon-mgr-btn {
+  appearance: none !important;
+  height: 30px !important;
+  padding: 0 11px !important;
+  background: var(--rk-hover) !important;
+  border: 1px solid var(--rk-border) !important;
+  border-radius: 7px !important;
+  color: var(--rk-text) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+.rkoon-mgr-btn:hover { border-color: var(--rk-border-strong) !important; }
+.rkoon-mgr-btn-primary {
+  background: var(--rk-accent) !important;
+  color: var(--rk-accent-text) !important;
+  border-color: var(--rk-accent) !important;
+}
+
+/* Minimalist SVG Picker */
+.rkoon-picker {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding: 8px !important;
+  background: var(--rk-surface-alpha) !important;
+  border: 1px solid var(--rk-border) !important;
+  border-radius: calc(var(--rk-radius) - 1px) !important;
+}
+.rkoon-picker-tabs { display: flex !important; gap: 3px !important; }
+.rkoon-picker-tab {
+  appearance: none !important;
+  flex: 1 !important;
+  height: 24px !important;
+  padding: 0 4px !important;
+  background: transparent !important;
+  border: 1px solid var(--rk-border) !important;
+  border-radius: 6px !important;
+  color: var(--rk-text-muted) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+.rkoon-picker-tab.active {
+  background: var(--rk-accent-soft) !important;
+  border-color: var(--rk-accent-border) !important;
+  color: var(--rk-text) !important;
+}
+.rkoon-picker-grid {
+  display: grid !important;
+  grid-template-columns: repeat(7, 1fr) !important;
+  gap: 4px !important;
+  max-height: 138px !important;
+  overflow-y: auto !important;
+  padding: 2px !important;
+}
+.rkoon-picker-cell {
+  appearance: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 32px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 7px !important;
+  color: var(--rk-icon) !important;
+  cursor: pointer !important;
+}
+.rkoon-picker-cell:hover { background: var(--rk-hover) !important; color: var(--rk-text) !important; }
+.rkoon-picker-cell.active { background: var(--rk-accent-soft) !important; border-color: var(--rk-accent-border) !important; color: var(--rk-accent) !important; }
+.rkoon-svg-preview { display: flex !important; align-items: center !important; justify-content: center !important; height: 38px !important; border: 1px dashed var(--rk-border-strong) !important; border-radius: 7px !important; color: var(--rk-icon) !important; }
+
+/* Theme presets & color rows */
+.rkoon-preset-grid { display: flex !important; flex-wrap: wrap !important; gap: 5px !important; }
+.rkoon-preset-pill {
+  appearance: none !important;
+  padding: 5px 10px !important;
+  background: var(--rk-surface-alpha) !important;
+  border: 1px solid var(--rk-border) !important;
+  border-radius: 999px !important;
+  color: var(--rk-text) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+.rkoon-preset-pill:hover { border-color: var(--rk-accent-border) !important; background: var(--rk-accent-soft) !important; }
+
+.rkoon-color-row { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; }
+.rkoon-color-label { font-size: 11.5px !important; color: var(--rk-text) !important; }
+.rkoon-color-input { width: 42px !important; height: 24px !important; padding: 0 !important; border: 1px solid var(--rk-border-strong) !important; border-radius: 6px !important; background: transparent !important; cursor: pointer !important; }
+
+/* Categories & Sites list */
+.rkoon-mgr-cat {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  padding: 8px !important;
+  background: var(--rk-surface-alpha) !important;
+  border: 1px solid var(--rk-border) !important;
+  border-radius: calc(var(--rk-radius) - 1px) !important;
+}
+.rkoon-mgr-cat-head { display: flex !important; align-items: center !important; gap: 4px !important; }
+.rkoon-mgr-cat-name {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 5px !important;
+  padding: 2px 5px !important;
+  color: var(--rk-text) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+.rkoon-mgr-mini-btns { display: flex !important; gap: 2px !important; }
+.rkoon-mgr-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 3px 5px !important;
+  border-radius: 6px !important;
+  background: rgba(0, 0, 0, 0.22) !important;
+}
+.rkoon-mgr-item-ico { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 18px !important; height: 18px !important; color: var(--rk-icon) !important; }
+.rkoon-mgr-item-ico svg { width: 14px !important; height: 14px !important; }
+.rkoon-mgr-item-name { flex: 1 1 auto !important; min-width: 0 !important; font-size: 11px !important; color: var(--rk-text) !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+
+.rkoon-mini-btn {
+  appearance: none !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  padding: 0 4px !important;
+  background: var(--rk-hover) !important;
+  border: 1px solid var(--rk-border) !important;
+  border-radius: 4px !important;
+  color: var(--rk-text) !important;
+  font-size: 10px !important;
+  cursor: pointer !important;
+}
+.rkoon-mini-btn:hover:not(:disabled) { border-color: var(--rk-accent-border) !important; }
+.rkoon-mini-btn:disabled { opacity: 0.35 !important; }
+.rkoon-mgr-footer { padding-top: 4px !important; display: flex !important; justify-content: flex-end !important; }
+
+/* Context Menu */
+#rkoon-dock-ctxmenu {
+  position: fixed !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 185px !important;
+  padding: 5px !important;
+  background: var(--rk-bg-strong) !important;
+  backdrop-filter: blur(var(--rk-blur)) !important;
+  border: 1px solid var(--rk-border-strong) !important;
+  border-radius: var(--rk-radius) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58) !important;
+  z-index: 10000 !important;
+}
+.rkoon-ctx-item {
+  appearance: none !important;
+  width: 100% !important;
+  text-align: left !important;
+  padding: 7px 10px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 6px !important;
+  color: var(--rk-text) !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+}
+.rkoon-ctx-item:hover { background: var(--rk-accent-soft) !important; }
+
+/* Menus & Popups */
+menupopup,
+panel {
+  --panel-background: var(--rk-bg-strong) !important;
+  --panel-color: var(--rk-text) !important;
+  --panel-border-color: var(--rk-border-strong) !important;
+  --panel-border-radius: var(--rk-radius) !important;
+  color: var(--rk-text) !important;
+}
+menupopup::part(content),
+panel::part(content) {
+  background: var(--rk-bg-strong) !important;
+  backdrop-filter: blur(var(--rk-blur)) !important;
+  border: 1px solid var(--rk-border-strong) !important;
+  border-radius: var(--rk-radius) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52) !important;
+  color: var(--rk-text) !important;
+}
+menuitem, menu { border-radius: 6px !important; margin-inline: 4px !important; color: var(--rk-text) !important; }
+menuitem[_moz-menuactive="true"], menu[_moz-menuactive="true"] { background: var(--rk-accent-soft) !important; color: var(--rk-text) !important; }
+menuseparator { border-top: 1px solid var(--rk-border) !important; margin: 4px 8px !important; }
+toolbarbutton.toolbarbutton-1 > .toolbarbutton-icon,
+toolbarbutton.toolbarbutton-1 > .toolbarbutton-badge-stack { border-radius: calc(var(--rk-radius) - 2px) !important; }
+
+/* ==========================================================================
+   rKoon v6 — Free Layout Engine, Shortcuts, Tor/DarKoon, Music, Easy Files,
+              Enhanced Split View (1-click exit + pane close X)
+   ========================================================================== */
+
+/* Free Layout Engine via flex order (only when non-default preset is active) */
+:root:not([rkoon-layout-preset="classic-rkoon"]) #navigator-toolbox { order: 1 !important; }
+:root:not([rkoon-layout-preset="classic-rkoon"]) #browser { order: 2 !important; }
+:root:not([rkoon-layout-preset="classic-rkoon"]) #browser-bottombox { order: 3 !important; }
+
+:root[rkoon-tabs-pos="bottom"] #TabsToolbar { order: 4 !important; }
+:root[rkoon-tabs-pos="top"] #TabsToolbar { order: 1 !important; }
+:root[rkoon-urlbar-pos="bottom"] #nav-bar { order: 3 !important; }
+:root[rkoon-urlbar-pos="top"] #nav-bar { order: 2 !important; }
+:root[rkoon-bookmarks-pos="bottom"] #PersonalToolbar { order: 4 !important; }
+:root[rkoon-bookmarks-pos="top"] #PersonalToolbar { order: 3 !important; }
+:root[rkoon-bookmarks-pos="hidden"] #PersonalToolbar { display: none !important; }
+:root[rkoon-dock-pos="top"] #browser { flex-direction: column !important; }
+:root[rkoon-dock-pos="top"] #rkoon-dock {
+  flex-direction: row !important;
+  width: 100% !important;
+  height: 44px !important;
+  order: 0 !important;
+  padding: 4px 10px !important;
+}
+:root[rkoon-dock-pos="top"] .rkoon-pod {
+  flex-direction: row !important;
+  padding: 2px 6px !important;
+}
+:root[rkoon-dock-pos="hidden"] #rkoon-dock,
+:root[rkoon-dock-pos="hidden"] #rkoon-dock-hotspot { display: none !important; }
+
+/* Uniform pixel-aligned glass toolbar icons & buttons */
+#nav-bar,
+#nav-bar-customization-target,
+#nav-bar > hbox,
+#nav-bar > toolbaritem {
+  align-items: center !important;
+}
+
+#TabsToolbar .toolbarbutton-1,
+#nav-bar .toolbarbutton-1,
+#fxa-toolbar-menu-button,
+#unified-extensions-button,
+#PanelUI-button,
+#PanelUI-menu-button,
+.rkoon-nav-btn,
+#rkoon-split-navbtn,
+#rkoon-private-btn,
+#rkoon-shield-btn,
+#rkoon-tor-btn,
+#rkoon-private-badge,
+#rkoon-music-mini,
+#rkoon-music-mini-toggle,
+#rkoon-shield-panel,
+#rkoon-tor-panel,
+#rkoon-split-menu,
+#rkoon-split-drop-chooser,
+#rkoon-shortcuts-popup,
+#rkoon-help-modal,
+#rkoon-studio,
+#rkoon-notes,
+#rkoon-music-popout,
+#rkoon-easyfiles {
+  -moz-window-dragging: no-drag !important;
+  pointer-events: auto !important;
+}
+
+:root[rkoon-shortcuts-open="true"] .urlbarView {
+  display: none !important;
+}
+
+#rkoon-shield-panel,
+#rkoon-tor-panel,
+#rkoon-split-menu,
+#rkoon-split-drop-chooser,
+#rkoon-shortcuts-popup {
+  z-index: 10050 !important;
+}
+#rkoon-help-modal {
+  z-index: 10060 !important;
+}
+
+#rkoon-split-menu,
+#rkoon-split-drop-chooser {
+  position: fixed !important;
+  width: 278px !important;
+  padding: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  background: rgba(12, 12, 16, 0.94) !important;
+  backdrop-filter: blur(26px) saturate(135%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65) !important;
+  color: var(--rk-text) !important;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+#rkoon-split-menu[hidden],
+#rkoon-split-drop-chooser[hidden] { display: none !important; }
+.rksp-layout-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 6px !important;
+}
+.rksp-layout-btn,
+.rksp-drop-opt {
+  appearance: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 10px !important;
+  border-radius: 9px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: var(--rk-text) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  text-align: left !important;
+}
+.rksp-layout-btn { flex-direction: column !important; justify-content: center !important; text-align: center !important; }
+.rksp-layout-btn:hover,
+.rksp-drop-opt:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+#TabsToolbar .toolbarbutton-1,
+#nav-bar .toolbarbutton-1,
+#fxa-toolbar-menu-button,
+#unified-extensions-button,
+#PanelUI-button,
+#PanelUI-menu-button,
+.rkoon-nav-btn,
+#rkoon-split-navbtn,
+#rkoon-private-btn,
+#rkoon-shield-btn,
+#rkoon-tor-btn,
+#rkoon-private-badge,
+#rkoon-music-mini,
+#rkoon-music-mini-toggle {
+  align-self: center !important;
+  margin-block: 0 !important;
+  vertical-align: middle !important;
+}
+
+.rkoon-nav-btn,
+#rkoon-split-navbtn,
+#rkoon-private-btn,
+#rkoon-shield-btn,
+#rkoon-tor-btn,
+#rkoon-music-mini-toggle {
+  appearance: none !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  padding-block: 0 !important;
+  border-radius: 8px !important;
+  margin-inline: 2px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--rk-text-muted) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  transition: background-color 140ms var(--rkoon-ease), color 140ms var(--rkoon-ease) !important;
+}
+#rkoon-tor-btn {
+  width: auto !important;
+  padding-inline: 8px !important;
+}
+#rkoon-private-badge {
+  height: 26px !important;
+  line-height: 1 !important;
+  padding-block: 0 !important;
+}
+.rkoon-nav-btn svg,
+#rkoon-split-navbtn svg,
+#rkoon-private-btn svg,
+#rkoon-shield-btn svg,
+#rkoon-tor-btn svg,
+#rkoon-private-badge img {
+  display: block !important;
+}
+#rkoon-split-navbtn:hover,
+#rkoon-private-btn:hover,
+#rkoon-shield-btn:hover,
+#rkoon-tor-btn:hover,
+#rkoon-music-mini-toggle:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--rk-text) !important;
+}
+
+/* DarKoon Private Window Subtle Obsidian Distinction */
+:root[rkoon-private="true"] #navigator-toolbox {
+  background: rgba(6, 6, 8, 0.78) !important;
+}
+
+/* ---- Shortcuts Categorized Popup (-) & Help Modal (-help) ---- */
+#rkoon-shortcuts-popup {
+  position: fixed !important;
+  z-index: 9998 !important;
+  width: min(640px, calc(100vw - 32px)) !important;
+  max-height: 62vh !important;
+  overflow-y: auto !important;
+  padding: 12px !important;
+  background: rgba(12, 12, 16, 0.90) !important;
+  backdrop-filter: blur(26px) saturate(135%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.62) !important;
+  color: var(--rk-text) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+#rkoon-shortcuts-popup[hidden] { display: none !important; }
+.rksc-cat-title {
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: var(--rk-text-muted) !important;
+  margin-bottom: 4px !important;
+}
+.rksc-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+  gap: 5px !important;
+}
+.rksc-item {
+  appearance: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 6px 8px !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid rgba(255, 255, 255, 0.04) !important;
+  border-radius: 8px !important;
+  color: var(--rk-text) !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+  text-align: left !important;
+}
+.rksc-item:hover, .rksc-item.selected {
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.rksc-key {
+  font-family: ui-monospace, Consolas, monospace !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 2px 5px !important;
+  border-radius: 5px !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #fff !important;
+}
+.rksc-name { overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+
+#rkoon-help-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10005 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(0, 0, 0, 0.58) !important;
+  backdrop-filter: blur(8px) !important;
+}
+#rkoon-help-modal[hidden] { display: none !important; }
+.rkh-card {
+  width: min(820px, 90vw) !important;
+  max-height: 82vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding: 20px !important;
+  background: rgba(14, 14, 18, 0.94) !important;
+  backdrop-filter: blur(28px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72) !important;
+  color: var(--rk-text) !important;
+}
+.rkh-head { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; }
+.rkh-scroll { overflow-y: auto !important; display: flex !important; flex-direction: column !important; gap: 14px !important; padding-right: 4px !important; }
+
+/* ---- Tor / .onion Indicator & Panel ---- */
+#rkoon-tor-btn {
+  padding: 0 8px !important;
+  gap: 5px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  height: 32px !important;
+  line-height: 1 !important;
+  align-self: center !important;
+  margin-block: 0 !important;
+}
+#rkoon-tor-btn[data-active="true"] {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #fff !important;
+}
+#rkoon-tor-panel {
+  position: fixed !important;
+  z-index: 9999 !important;
+  width: 280px !important;
+  padding: 14px !important;
+  background: rgba(12, 12, 16, 0.94) !important;
+  backdrop-filter: blur(26px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65) !important;
+  color: var(--rk-text) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+#rkoon-tor-panel[hidden] { display: none !important; }
+
+/* ---- Music Player Toolbar Mini & Floating Popout ---- */
+#rkoon-music-mini {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 0 8px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  color: var(--rk-text) !important;
+  margin-inline: 3px !important;
+}
+#rkoon-music-mini[hidden] { display: none !important; }
+.rkmm-title { max-width: 96px !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; font-size: 11px !important; }
+.rkmm-prog { width: 42px !important; height: 3px !important; border-radius: 2px !important; background: rgba(255, 255, 255, 0.14) !important; overflow: hidden !important; }
+.rkmm-prog > div { height: 100% !important; background: #fff !important; width: 0%; }
+#rkoon-music-popout {
+  position: fixed !important;
+  right: 22px !important;
+  bottom: 22px !important;
+  z-index: 9997 !important;
+  width: 270px !important;
+  padding: 12px !important;
+  border-radius: 14px !important;
+  background: rgba(14, 14, 18, 0.92) !important;
+  backdrop-filter: blur(28px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65) !important;
+  color: var(--rk-text) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  cursor: move !important;
+}
+#rkoon-music-popout[hidden] { display: none !important; }
+
+/* ---- Easy Files Drawer & Workspaces ---- */
+#rkoon-easyfiles {
+  position: fixed !important;
+  left: 68px !important;
+  bottom: 18px !important;
+  z-index: 9997 !important;
+  width: min(460px, calc(100vw - 90px)) !important;
+  max-height: 360px !important;
+  overflow-y: auto !important;
+  padding: 14px !important;
+  border-radius: 14px !important;
+  background: rgba(14, 14, 18, 0.93) !important;
+  backdrop-filter: blur(26px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.62) !important;
+  color: var(--rk-text) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+#rkoon-easyfiles[hidden] { display: none !important; }
+.rkef-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 7px 9px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  font-size: 12px !important;
+}
+
+/* ---- Split View Divider 1-Click Exit + Individual Pane Close X ---- */
+#rkoon-split-resizer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+}
+.rkoon-div-pill {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  padding: 3px !important;
+  border-radius: 999px !important;
+  background: rgba(14, 14, 18, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+  opacity: 0.72 !important;
+  transition: opacity 120ms ease !important;
+}
+.rkoon-div-pill:hover { opacity: 1 !important; }
+.rkoon-div-btn {
+  appearance: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: transparent !important;
+  color: #f4f4f5 !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.rkoon-div-btn:hover { background: rgba(255, 255, 255, 0.18) !important; }
+.rkoon-pane-close-x {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  z-index: 25 !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(12, 12, 16, 0.85) !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  cursor: pointer !important;
+  opacity: 0 !important;
+  transition: opacity 120ms ease, background-color 120ms ease !important;
+}
+.rkoon-split-pane:hover .rkoon-pane-close-x { opacity: 0.9 !important; }
+/* ---- Shortcuts Site Logo + URLBar Live Chip ---- */
+.rksc-logo {
+  flex: 0 0 auto !important;
+  border-radius: 4px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+.rksc-logo-fallback {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #fff !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+}
+#urlbar[rkoon-shortcut-active="true"] .searchmode-switcher,
+#urlbar[rkoon-shortcut-active="true"] #identity-box {
+  display: none !important;
+}
+#rkoon-urlbar-shortcut-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: 24px !important;
+  padding: 0 9px 0 6px !important;
+  margin-inline: 4px 6px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.11) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #f4f4f6 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  flex: 0 0 auto !important;
+  align-self: center !important;
+  cursor: pointer !important;
+  -moz-window-dragging: no-drag !important;
+}
+#rkoon-urlbar-shortcut-chip:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+.rksc-chip-caret {
+  opacity: 0.72 !important;
+  font-size: 10px !important;
+  margin-left: 1px !important;
+}
+#rkoon-urlbar-shortcut-chip[hidden] { display: none !important; }
+.rksc-chip-name { white-space: nowrap !important; }
+
+/* ---- Split View Viewport Drag Overlay ---- */
+#rkoon-split-drop-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 60 !important;
+  background: transparent !important;
+  pointer-events: auto !important;
+}
+#rkoon-split-drop-overlay[hidden] { display: none !important; }
+#rkoon-split-drop-overlay.active {
+  background: rgba(0, 0, 0, 0.18) !important;
+}
+#rkoon-split-drop-preview {
+  position: absolute !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 14px !important;
+  background: rgba(244, 244, 246, 0.12) !important;
+  border: 2px dashed rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(10px) !important;
+  pointer-events: none !important;
+  transition: all 120ms ease !important;
+}
+#rkoon-split-drop-overlay:not(.active) #rkoon-split-drop-preview {
+  display: none !important;
+}
+#rkoon-split-drop-label {
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
+  background: rgba(12, 12, 16, 0.88) !important;
+  color: #fff !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+.rkoon-pane-close-x:hover { background: rgba(239, 68, 68, 0.85) !important; }
+
+/* =====================================================================
+   v1.2.0 — Zen Browser Glassmorphism & Cozy Color Mode (Mono vs Color)
+   ===================================================================== */
+:root[rkoon-theme-mode="color"] #navigator-toolbox {
+  background-color: var(--rk-bg-alpha) !important;
+  background-image: var(--rk-glass-tint) !important;
+  backdrop-filter: blur(var(--rk-blur)) saturate(var(--rk-sat, 160%)) !important;
+}
+
+:root[rkoon-theme-mode="color"] .tabbrowser-tab[selected="true"] .tab-background {
+  background-color: var(--rk-accent-soft) !important;
+  border-color: var(--rk-accent-border) !important;
+  box-shadow: var(--rk-tab-active-glow) !important;
+  background-image: var(--rk-glass-tint) !important;
+}
+
+:root[rkoon-theme-mode="color"] #urlbar[focused="true"] > #urlbar-background,
+:root[rkoon-theme-mode="color"] #urlbar[open="true"] > #urlbar-background {
+  border-color: var(--rk-accent-border) !important;
+  box-shadow: 0 0 0 2px var(--rk-accent-soft), 0 0 24px var(--rk-glow), 0 12px 28px rgba(0, 0, 0, 0.44) !important;
+}
+
+:root[rkoon-theme-mode="color"] #rkoon-dock-pod,
+:root[rkoon-theme-mode="color"] .rkoon-dock-group,
+:root[rkoon-theme-mode="color"] #rkoon-dock-bottom-bar {
+  background-image: var(--rk-glass-tint) !important;
+  border-color: var(--rk-accent-border) !important;
+  backdrop-filter: blur(var(--rk-blur)) saturate(var(--rk-sat, 160%)) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), 0 0 18px var(--rk-glow) !important;
+}
+
+:root[rkoon-theme-mode="color"] .rkoon-dock-btn:hover,
+:root[rkoon-theme-mode="color"] .rkoon-dock-btn.active {
+  box-shadow: 0 0 14px var(--rk-glow) !important;
+  border-color: var(--rk-accent-border) !important;
+}
+
+:root[rkoon-theme-mode="color"] #rkoon-status-strip {
+  border-top-color: var(--rk-accent-border) !important;
+  background-image: var(--rk-glass-tint) !important;
+}
+
+/* Dynamic Raccoon Logo & UI Image Colorization in Color Mode (Mono stays pure B&W) */
+:root[rkoon-theme-mode="color"][rkoon-colorize-images="true"] #rkoon-dock-logo img,
+:root[rkoon-theme-mode="color"][rkoon-colorize-images="true"] #rkoon-dock-bottom-bar .rkoon-logo-img,
+:root[rkoon-theme-mode="color"][rkoon-colorize-images="true"] #rkoon-dock-pod img,
+:root[rkoon-theme-mode="color"][rkoon-colorize-images="true"] #fxa-toolbar-menu-button image,
+:root[rkoon-theme-mode="color"][rkoon-colorize-images="true"] .rkoon-brand-img,
+:root[rkoon-theme-mode="color"][rkoon-colorize-images="true"] #appMenu-tabGroupsListView img,
+:root[rkoon-theme-mode="color"][rkoon-colorize-images="true"] #tab-group-editor img {
+  filter: var(--rk-img-tint, none) !important;
+  transition: filter 220ms ease !important;
+}
+
+:root[rkoon-theme-mode="color"] #PersonalToolbar {
+  background-color: var(--rk-bg-glass) !important;
+  background-image: var(--rk-glass-tint) !important;
+  border-bottom-color: var(--rk-accent-border) !important;
+}
+
+:root[rkoon-theme-mode="color"] .rkoon-dock-btn,
+:root[rkoon-theme-mode="color"] #nav-bar toolbarbutton {
+  color: var(--rk-icon) !important;
+  fill: var(--rk-icon) !important;
+}
+
+:root[rkoon-theme-mode="color"] .rkoon-wp-header,
+:root[rkoon-theme-mode="color"] #rkoon-split-bar {
+  background-image: var(--rk-glass-tint) !important;
+  border-color: var(--rk-accent-border) !important;
+}
+
+:root[rkoon-theme-mode="color"] #rkoon-status-strip .rkss-pill[data-tone="ok"],
+:root[rkoon-theme-mode="color"] #rkoon-status-strip .rkss-brand {
+  border-color: var(--rk-accent-border) !important;
+}
+
+

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Phishing Test Links</title>
+</head>
+<body style="background:#0f172a;color:#e2e8f0;font-family:system-ui,sans-serif;padding:24px;">
+  <h1>Local Phishing Detector Test Links</h1>
+  <ul>
+    <li><a id="link-userinfo" href="#">Userinfo brand spoof</a></li>
+    <li><a id="link-target" href="/phishing-target.html">Direct local target</a></li>
+  </ul>
+  <script>
+    const u = new URL("/phishing-target.html", location.href);
+    u.username = "paypal.com";
+    document.getElementById("link-userinfo").href = u.toString();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# NOTICE — rKoon & DarKoon Browser
+
+rKoon is an independent, 100% open-source browser fork built on top of the Mozilla Gecko engine.
+- rKoon is NOT affiliated with, endorsed by, or sponsored by the Mozilla Foundation.
+- "Firefox" and the fox logo are trademarks of the Mozilla Foundation and are NOT used in rKoon.
+- AdGuard filter lists (`assets/adguard-filters.json`) are provided under their respective open-source licenses.
+- Tor support routes `.onion` and DarKoon Tor traffic through a local Tor SOCKS5 daemon (Tor Project).

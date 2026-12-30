@@ -1,0 +1,207 @@
+/* rKoon Browser — Security Interstitials, Download Guard Modal & Shield Controls */
+
+#rkoon-phishing-interstitial {
+  position: absolute;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: radial-gradient(circle at 50% 28%, rgba(28, 12, 16, 0.96), rgba(9, 9, 13, 0.985));
+  backdrop-filter: blur(22px);
+  color: #f4f4f6;
+  pointer-events: auto;
+}
+#rkoon-phishing-interstitial[hidden] {
+  display: none !important;
+}
+
+.rkph-card {
+  width: min(580px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 26px;
+  border-radius: 16px;
+  background: rgba(20, 20, 26, 0.94);
+  border: 1px solid rgba(255, 92, 110, 0.42);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+
+.rkph-badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 86, 104, 0.16);
+  border: 1px solid rgba(255, 86, 104, 0.45);
+  color: #ff8e9b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rkph-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.rkph-url {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  color: #ffb8c0;
+  word-break: break-all;
+}
+
+.rkph-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #c8c8d4;
+}
+
+.rkph-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.rkph-btn,
+.rkdl-btn {
+  appearance: none;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f4f4f6;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rkph-btn:hover,
+.rkdl-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.rkph-btn-primary,
+.rkdl-btn-primary {
+  background: #f4f4f6;
+  color: #09090d;
+  border-color: #f4f4f6;
+}
+.rkph-btn-primary:hover,
+.rkdl-btn-primary:hover {
+  background: #ffffff;
+}
+.rkph-btn-danger,
+.rkdl-btn-danger {
+  border-color: rgba(255, 102, 118, 0.45);
+  color: #ff9ba6;
+}
+.rkph-btn-danger:hover,
+.rkdl-btn-danger:hover {
+  background: rgba(255, 86, 104, 0.22);
+}
+
+#rkoon-dl-guard-modal {
+  position: fixed;
+  right: 18px;
+  bottom: 36px;
+  z-index: 9999;
+  width: min(440px, calc(100vw - 36px));
+  pointer-events: auto;
+}
+#rkoon-dl-guard-modal[hidden] {
+  display: none !important;
+}
+
+.rkdl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(16, 16, 22, 0.96);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72);
+  color: #f4f4f6;
+}
+
+.rkdl-badge {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.rkdl-badge-burner {
+  background: rgba(160, 160, 180, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #e4e4e7;
+}
+.rkdl-badge-risk {
+  background: rgba(255, 152, 56, 0.16);
+  border: 1px solid rgba(255, 152, 56, 0.45);
+  color: #ffc280;
+}
+
+.rkdl-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.rkdl-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #c8c8d4;
+}
+.rkdl-src {
+  margin: 0;
+  font-size: 11px;
+  font-family: ui-monospace, Consolas, monospace;
+  color: #9b9baa;
+  word-break: break-all;
+  max-height: 44px;
+  overflow: hidden;
+}
+.rkdl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Shield panel blocked-domain exception rows */
+.rksh-dom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 0;
+}
+.rksh-mini-btn {
+  appearance: none;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #d4d4dc;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.rksh-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}

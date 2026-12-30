@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#080e18"/>
+      <stop offset="50%" stop-color="#132236"/>
+      <stop offset="100%" stop-color="#09111c"/>
+    </linearGradient>
+    <radialGradient id="mist" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.30"/>
+      <stop offset="58%" stop-color="#38bdf8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#080e18" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <ellipse cx="960" cy="460" rx="900" ry="390" fill="url(#mist)"/>
+  <path d="M0,620 L340,420 L690,590 L980,380 L1320,565 L1640,435 L1920,595 L1920,1080 L0,1080 Z" fill="#17283f" opacity="0.72"/>
+  <path d="M0,745 L280,610 L620,730 L960,570 L1340,715 L1700,605 L1920,720 L1920,1080 L0,1080 Z" fill="#101d2f"/>
+  <path d="M0,865 C420,820 820,895 1280,840 C1600,805 1780,860 1920,835 L1920,1080 L0,1080 Z" fill="#09121e"/>
+  <path d="M0,620 L340,420 L690,590 L980,380 L1320,565 L1640,435 L1920,595" fill="none" stroke="#93c5fd" stroke-opacity="0.22" stroke-width="1.8"/>
+</svg>

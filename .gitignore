@@ -1,0 +1,14 @@
+# Ignored local/generated build artifacts
+__pycache__/
+*.pyc
+*.tmp
+*.log
+dist/
+assets/raw/
+assets/tor/
+assets/preview_assets.png
+branding/rkoon/fox_sources/
+branding/rkoon/fox_sources_png/
+tests/artifacts/
+.DS_Store
+Thumbs.db

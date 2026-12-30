@@ -1,0 +1,35 @@
+:root {
+  --rk-bg: #070709;
+  --rk-surface: #141418;
+  --rk-accent: #e4e4e7;
+  --rk-accent-2: #a1a1aa;
+  --rk-accent-grad: linear-gradient(135deg, #e4e4e7, #a1a1aa);
+  --rk-accent-text: #09090b;
+  --rk-text: #f4f4f5;
+  --rk-text-muted: #a1a1aa;
+  --rk-icon: #e4e4e7;
+  --rk-img-tint: none;
+  --rk-radius: 10px;
+  --rk-blur: 26px;
+  --rk-sat: 115%;
+  --rk-glow: rgba(228, 228, 231, 0);
+  --rk-glass-tint: linear-gradient(135deg, rgba(228, 228, 231, 0), rgba(161, 161, 170, 0));
+  --rk-tab-active-glow: none;
+  --rk-opacity: 0.72;
+  --rk-dock-width: 54px;
+  --rk-dock-grad: 0.78;
+  --rk-bg-alpha: rgba(7, 7, 9, 0.72);
+  --rk-bg-glass: rgba(7, 7, 9, 0.56);
+  --rk-bg-strong: rgba(7, 7, 9, 0.88);
+  --rk-surface-alpha: rgba(20, 20, 24, 0.62);
+  --rk-accent-soft: rgba(228, 228, 231, 0.12);
+  --rk-accent-border: rgba(228, 228, 231, 0.18);
+  --rk-border: rgba(255, 255, 255, 0.05);
+  --rk-border-strong: rgba(255, 255, 255, 0.11);
+  --rk-hairline: rgba(255, 255, 255, 0.04);
+  --rk-hover: rgba(255, 255, 255, 0.075);
+  --rk-vignette-rgb: 0, 0, 0;
+  --rkoon-wallpaper-url: url("resource://rkoon/assets/wallpapers/noir-mountains.jpg");
+  --rkoon-wallpaper-blur: 0px;
+  --rkoon-wallpaper-vignette: 0.14;
+}

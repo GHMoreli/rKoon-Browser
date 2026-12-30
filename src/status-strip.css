@@ -1,0 +1,148 @@
+/* rKoon & DarKoon Browser — Persistent Discreet Out-of-Page Status Strip (#browser-bottombox) */
+
+#browser-bottombox {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 0 24px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  width: 100% !important;
+  order: 9999 !important;
+  visibility: visible !important;
+  position: relative !important;
+  z-index: 5 !important;
+  pointer-events: auto !important;
+  -moz-window-dragging: no-drag !important;
+}
+
+:root[inDOMFullscreen] #browser-bottombox {
+  display: none !important;
+}
+
+#rkoon-status-strip {
+  display: flex !important;
+  visibility: visible !important;
+  flex: 0 0 24px !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  padding: 0 10px !important;
+  box-sizing: border-box !important;
+  background: rgba(10, 12, 16, 0.92) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: var(--rk-text, #e8ecf2) !important;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  user-select: none !important;
+  -moz-window-dragging: no-drag !important;
+  pointer-events: auto !important;
+  overflow: hidden !important;
+  z-index: 5 !important;
+}
+
+:root[rkoon-vault="burner"] #rkoon-status-strip {
+  background: rgba(18, 10, 14, 0.95) !important;
+  border-top-color: rgba(255, 110, 110, 0.28) !important;
+}
+
+.rkoon-ss-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+
+.rkoon-ss-vault {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 2px 7px !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f2f5fa !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  cursor: pointer !important;
+  -moz-window-dragging: no-drag !important;
+}
+
+:root[rkoon-vault="burner"] .rkoon-ss-vault {
+  background: rgba(235, 77, 75, 0.22) !important;
+  border-color: rgba(235, 77, 75, 0.55) !important;
+  color: #ffb8b8 !important;
+}
+
+.rkoon-ss-ip {
+  color: var(--rk-text-muted, #aeb7c4) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 280px !important;
+  cursor: pointer !important;
+  padding: 2px 5px !important;
+  border-radius: 4px !important;
+  -moz-window-dragging: no-drag !important;
+}
+
+.rkoon-ss-ip:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--rk-text, #e8ecf2) !important;
+}
+
+.rkoon-ss-pill {
+  appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  height: 17px !important;
+  padding: 0 6px !important;
+  border-radius: 4px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #9aa3b2 !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  cursor: pointer !important;
+  -moz-window-dragging: no-drag !important;
+  pointer-events: auto !important;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease !important;
+}
+
+.rkoon-ss-pill:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.rkoon-ss-pill[data-state="on"] {
+  background: rgba(46, 204, 113, 0.16) !important;
+  border-color: rgba(46, 204, 113, 0.45) !important;
+  color: #7bed9f !important;
+}
+
+.rkoon-ss-pill[data-state="warn"] {
+  background: rgba(241, 196, 15, 0.16) !important;
+  border-color: rgba(241, 196, 15, 0.45) !important;
+  color: #f9ca24 !important;
+}
+
+.rkoon-ss-pill[data-state="alert"] {
+  background: rgba(235, 77, 75, 0.2) !important;
+  border-color: rgba(235, 77, 75, 0.5) !important;
+  color: #ff9f9f !important;
+}
+
+.rkoon-ss-perf {
+  color: var(--rk-text-muted, #aeb7c4) !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+  font-size: 10.5px !important;
+  padding-left: 4px !important;
+}

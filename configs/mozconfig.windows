@@ -1,0 +1,3 @@
+. $topsrcdir/configs/mozconfig.common
+ac_add_options --enable-windows-installer
+ac_add_options --target=x86_64-pc-mingw32

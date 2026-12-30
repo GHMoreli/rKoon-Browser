@@ -1,0 +1,5 @@
+MOZ_APP_DISPLAYNAME="rKoon"
+MOZ_APP_REMOTINGNAME="rkoon"
+MOZ_APP_VENDOR="rKoon Community"
+MOZ_APP_PROFILE="rKoon"
+MOZ_APP_ID="{f4a2e6d1-8c3b-4f7a-9b2d-rk00nbrowser}"
