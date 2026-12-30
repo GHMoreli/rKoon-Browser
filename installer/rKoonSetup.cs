@@ -12,9 +12,9 @@ using Microsoft.Win32;
 namespace rKoonSetup {
     static class Program {
         const string AppName = "rKoon Browser";
-        const string AppVersion = "1.2.0";
+        const string AppVersion = "1.2.1";
         const string RegKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\rKoonBrowser";
-        const string DefaultRepoZipUrl = "https://github.com/GHMoreli/rKoon-Browser/releases/download/v1.2.0/rKoon-Browser-v1.2.0-source-bundle.zip";
+        const string DefaultRepoZipUrl = "https://github.com/GHMoreli/rKoon-Browser/releases/download/v1.2.1/rKoon-Browser-v1.2.1-source-bundle.zip";
 
         [STAThread]
         static int Main(string[] args) {

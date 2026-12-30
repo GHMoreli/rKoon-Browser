@@ -522,87 +522,230 @@
         .addEventListener("click", () => window.rKoonQoL.toggleEasyFiles());
     }
 
-    // ---- Card 4: Tema, Modo Cor (Cozy/Zen) & Customização GX ----
+    // ---- Card 4: Temas (Estilo Opera GX — Galeria 15 Cards + Tema Personalizado) ----
     const cTh = el(doc, "div", { className: "rkp-card" }, pane);
-    el(doc, "h2", { className: "rkp-card-title", text: "Tema, Modo Cor (Zen / Cozy) & Customização GX" }, cTh);
+    el(doc, "h2", { className: "rkp-card-title", text: "TEMAS" }, cTh);
 
     if (window.rKoonTheme) {
-      const modeRow = el(doc, "div", { className: "rkp-row" }, cTh);
-      el(doc, "span", { className: "rkp-label", text: "Estética da interface" }, modeRow);
-      const modeSeg = el(doc, "div", { className: "rkp-seg" }, modeRow);
-      const colorInputs = {};
-      const curMode = (th && th.mode === "color") ? "color" : "mono";
-      const modeBtns = [];
-      for (const [mVal, mLbl] of [["mono", "Monocromático (Cru)"], ["color", "Modo Cor (Cozy / Zen)"]]) {
-        const mb = el(doc, "button", {
-          className: "rkp-seg-btn" + (curMode === mVal ? " active" : ""),
-          text: mLbl,
-          type: "button",
-        }, modeSeg);
-        mb.addEventListener("click", () => {
-          broadcastTheme("setMode", mVal);
-          modeBtns.forEach((b) => b.classList.toggle("active", b === mb));
-          const next = window.rKoonTheme.get();
-          for (const [k, inp] of Object.entries(colorInputs)) inp.value = next[k] || "#e4e4e7";
-        });
-        modeBtns.push(mb);
-      }
+      const api = window.rKoonTheme;
+      let curTheme = api.get();
+      let curAppearance = curTheme.appearance === "light" ? "light" : "dark";
+      let curPreset = curTheme.presetName || (curTheme.mode === "mono" ? "White Wolf" : "GX Classic");
 
-      const presetEntries = Object.entries(window.rKoonTheme.presets);
-      for (const [grpKey, grpLbl] of [["mono", "Presets Monocromáticos"], ["color", "Presets Modo Cor (Cozy / Zen / GX)"]]) {
-        el(doc, "p", { className: "rkp-hint", text: grpLbl }, cTh);
-        const pWrap = el(doc, "div", { className: "rkp-presets" }, cTh);
-        for (const [pname, pval] of presetEntries) {
-          if ((pval.mode || "mono") !== grpKey) continue;
-          const pb = el(doc, "button", { className: "rkp-pill", type: "button" }, pWrap);
-          const dot = el(doc, "span", {}, pb);
-          dot.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:999px;margin-right:6px;vertical-align:middle;background:linear-gradient(135deg,${pval.accent},${pval.accent2 || pval.accent});border:1px solid rgba(255,255,255,0.28);`;
-          el(doc, "span", { text: pname }, pb);
-          pb.addEventListener("click", () => {
-            broadcastTheme("applyPreset", pname);
-            const next = window.rKoonTheme.get();
-            modeBtns.forEach((b, idx) => b.classList.toggle("active", (idx === 1) === (next.mode === "color")));
-            for (const [k, inp] of Object.entries(colorInputs)) inp.value = next[k] || "#e4e4e7";
-          });
+      // Full-width Claro / Escuro segmented bar (matching Opera GX screenshot 1 & 2)
+      const appBar = el(doc, "div", { className: "rkp-gx-appbar" }, cTh);
+      appBar.style.cssText = "display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(255,255,255,0.16);border-radius:8px;overflow:hidden;margin:6px 0 18px;background:rgba(0,0,0,0.28);";
+      const btnLight = el(doc, "button", { type: "button", text: "Claro" }, appBar);
+      const btnDark = el(doc, "button", { type: "button", text: "Escuro" }, appBar);
+      const syncAppBar = () => {
+        const isL = curAppearance === "light";
+        btnLight.style.cssText = `padding:10px 0;font-weight:700;font-size:13.5px;border:none;cursor:pointer;transition:all 150ms ease;background:${isL ? "#f4f4f5" : "transparent"};color:${isL ? "#09090b" : "#e4e4e7"};`;
+        btnDark.style.cssText = `padding:10px 0;font-weight:700;font-size:13.5px;border:none;cursor:pointer;transition:all 150ms ease;background:${!isL ? "#f4f4f5" : "transparent"};color:${!isL ? "#09090b" : "#e4e4e7"};`;
+      };
+      syncAppBar();
+
+      // 3-column 15-card Opera GX miniature theme gallery
+      const gallery = el(doc, "div", { className: "rkp-gx-gallery" }, cTh);
+      gallery.style.cssText = "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px;margin-bottom:22px;";
+
+      const cardRefs = {};
+      const renderCardAppearance = () => {
+        const isL = curAppearance === "light";
+        for (const [pname, ref] of Object.entries(cardRefs)) {
+          const p = api.presets[pname];
+          const sec = pname === "Custom"
+            ? (isL ? (curTheme.secondaryLight || "#f3f4f6") : (curTheme.secondary || "#161619"))
+            : (isL ? p.secondaryLight : p.secondary);
+          const acc = pname === "Custom" ? (curTheme.accent || "#ffffff") : p.accent;
+          const active = curPreset === pname;
+          ref.preview.style.background = sec;
+          ref.preview.style.borderTop = `2px solid ${acc}`;
+          ref.preview.style.borderLeft = `2px solid ${acc}`;
+          ref.preview.style.borderBottom = `1.5px solid ${acc}55`;
+          ref.preview.style.borderRight = `1px solid ${isL ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.06)"}`;
+          ref.dots.forEach((d) => { d.style.background = acc; });
+          ref.radio.style.borderColor = active ? "#f4f4f5" : "rgba(255,255,255,0.42)";
+          ref.radioDot.style.opacity = active ? "1" : "0";
+          ref.card.style.opacity = active ? "1" : "0.92";
         }
+      };
+
+      const customPanel = el(doc, "div", { className: "rkp-gx-custom" }, cTh);
+      customPanel.style.cssText = "margin-top:8px;padding:16px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);";
+
+      let renderSwatches = () => {};
+
+      for (const [pname, pval] of Object.entries(api.presets)) {
+        const card = el(doc, "button", { type: "button", className: "rkp-gx-card" }, gallery);
+        card.style.cssText = "display:flex;flex-direction:column;gap:8px;background:none;border:none;padding:0;text-align:left;cursor:pointer;color:inherit;";
+
+        const preview = el(doc, "div", {}, card);
+        preview.style.cssText = "position:relative;height:78px;border-radius:4px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.35);transition:transform 140ms ease;";
+
+        // Subtle left dock notch silhouette + 3 primary rounded squares (exact Opera GX visual!)
+        const dots = [];
+        for (let i = 0; i < 3; i++) {
+          const sq = el(doc, "span", {}, preview);
+          sq.style.cssText = `position:absolute;left:10px;top:${11 + i * 14}px;width:9px;height:9px;border-radius:2px;background:${pval.accent};`;
+          dots.push(sq);
+        }
+        // Decorative notch cutout on left edge
+        const notch = el(doc, "span", {}, preview);
+        notch.style.cssText = "position:absolute;left:0;top:16px;width:3px;height:18px;background:rgba(0,0,0,0.45);border-radius:0 2px 2px 0;";
+
+        const footer = el(doc, "div", {}, card);
+        footer.style.cssText = "display:flex;align-items:center;justify-content:space-between;padding:0 2px;";
+        el(doc, "span", { text: pname }, footer).style.cssText = "font-size:12.5px;font-weight:500;color:#e4e4e7;";
+        const radio = el(doc, "span", {}, footer);
+        radio.style.cssText = "width:16px;height:16px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.42);display:inline-flex;align-items:center;justify-content:center;flex:0 0 16px;";
+        const radioDot = el(doc, "span", {}, radio);
+        radioDot.style.cssText = "width:8px;height:8px;border-radius:999px;background:#f4f4f5;opacity:0;transition:opacity 120ms ease;";
+
+        card.addEventListener("mouseenter", () => { preview.style.transform = "translateY(-1px)"; });
+        card.addEventListener("mouseleave", () => { preview.style.transform = "none"; });
+        card.addEventListener("click", () => {
+          broadcastTheme("applyPreset", pname);
+          curTheme = api.get();
+          curPreset = pname;
+          curAppearance = curTheme.appearance === "light" ? "light" : "dark";
+          renderCardAppearance();
+          renderSwatches();
+          if (pname === "Custom") {
+            customPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+
+        cardRefs[pname] = { card, preview, dots, radio, radioDot };
       }
 
-      const colorGrid = el(doc, "div", { className: "rkp-color-grid" }, cTh);
-      colorGrid.style.cssText = "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;";
-      for (const [key, lbl] of [
-        ["bg", "Fundo"],
-        ["surface", "Pods / Cards"],
-        ["accent", "Destaque 1"],
-        ["accent2", "Destaque 2"],
-        ["text", "Texto"],
-        ["icon", "Ícones"],
-      ]) {
-        const item = el(doc, "div", { className: "rkp-color-item" }, colorGrid);
-        el(doc, "span", { className: "rkp-label", text: lbl }, item);
-        const ci = el(doc, "input", { className: "rkp-color", type: "color", value: th[key] || th.accent || "#e4e4e7" }, item);
-        colorInputs[key] = ci;
-        ci.addEventListener("input", () => { const p = {}; p[key] = ci.value; broadcastTheme("apply", p); });
-      }
+      // ---- Tema Personalizado (Exact Opera GX Screenshot 2: 5x2 Primary + 5x2 Secondary + RGB toggles) ----
+      el(doc, "h3", { text: "TEMAS / TEMA PERSONALIZADO" }, customPanel).style.cssText = "margin:0 0 14px;font-size:13px;letter-spacing:0.06em;color:#f4f4f5;";
 
-      addSlider(cTh, "Arredondamento", th.radius ?? 10, 0, 18, "px", (v) => broadcastTheme("apply", { radius: v }));
-      addSlider(cTh, "Glass Blur", th.blur ?? 26, 0, 36, "px", (v) => broadcastTheme("apply", { blur: v }));
-      addSlider(cTh, "Opacidade Glass", th.opacity ?? 72, 40, 100, "%", (v) => broadcastTheme("apply", { opacity: v }));
-      addSlider(cTh, "Saturação Zen Glass", th.sat ?? 140, 100, 220, "%", (v) => broadcastTheme("apply", { sat: v }));
-      addSlider(cTh, "Brilho / Glow (Modo Cor)", th.glow ?? 45, 0, 100, "%", (v) => broadcastTheme("apply", { glow: v, mode: v > 0 ? "color" : (window.rKoonTheme.get().mode || "mono") }));
-      addSlider(cTh, "Desfoque do Wallpaper", th.wpBlur ?? 0, 0, 24, "px", (v) => broadcastTheme("apply", { wpBlur: v }));
-      addSlider(cTh, "Vinheta do Wallpaper", th.wpVignette ?? 14, 0, 75, "%", (v) => broadcastTheme("apply", { wpVignette: v }));
+      const buildSwatchSection = (labelText, getSwatches, getCurrentVal, onPick) => {
+        const hdr = el(doc, "div", {}, customPanel);
+        hdr.style.cssText = "display:flex;align-items:center;justify-content:space-between;margin:10px 0 8px;";
+        const lbl = el(doc, "span", { text: labelText }, hdr);
+        lbl.style.cssText = "font-size:12.5px;color:#d4d4d8;";
 
-      addToggle(cTh, "Colorir logos e ilustrações do guaxinim no Modo Cor", th.colorizeImages !== false, (v) => {
-        broadcastTheme("apply", { colorizeImages: !!v });
+        const rgbWrap = el(doc, "label", {}, hdr);
+        rgbWrap.style.cssText = "display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#a1a1aa;cursor:pointer;";
+        el(doc, "span", { text: "RGB:" }, rgbWrap);
+        const rgbChk = el(doc, "input", { type: "checkbox" }, rgbWrap);
+        rgbChk.style.cssText = "cursor:pointer;accent-color:var(--rk-accent);";
+
+        const gridBox = el(doc, "div", {}, customPanel);
+        gridBox.style.cssText = "display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:12px;border-radius:8px;background:rgba(0,0,0,0.32);border:1px solid rgba(255,255,255,0.06);margin-bottom:10px;";
+
+        const rgbRow = el(doc, "div", {}, customPanel);
+        rgbRow.style.cssText = "display:none;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,0.28);margin-bottom:10px;";
+        const picker = el(doc, "input", { type: "color", value: getCurrentVal() || "#fa1e4e" }, rgbRow);
+        picker.style.cssText = "width:48px;height:30px;border:none;background:none;cursor:pointer;";
+        const hexLbl = el(doc, "span", { text: getCurrentVal() || "#fa1e4e" }, rgbRow);
+        hexLbl.style.cssText = "font-family:monospace;font-size:12px;color:#e4e4e7;";
+
+        picker.addEventListener("input", () => {
+          hexLbl.textContent = picker.value;
+          onPick(picker.value);
+        });
+        rgbChk.addEventListener("change", () => {
+          rgbRow.style.display = rgbChk.checked ? "flex" : "none";
+          if (rgbChk.checked) {
+            picker.value = getCurrentVal() || "#fa1e4e";
+            hexLbl.textContent = picker.value;
+          }
+        });
+
+        return () => {
+          while (gridBox.firstChild) gridBox.removeChild(gridBox.firstChild);
+          const curVal = String(getCurrentVal() || "").toLowerCase();
+          for (const hex of getSwatches()) {
+            const selected = hex.toLowerCase() === curVal;
+            const sw = el(doc, "button", { type: "button", title: hex }, gridBox);
+            sw.style.cssText = `position:relative;height:44px;border-radius:6px;border:${selected ? "2px solid #ffffff" : "1px solid rgba(255,255,255,0.10)"};background:${hex};cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 100ms ease;`;
+            if (selected) {
+              const chk = el(doc, "span", { text: "✓" }, sw);
+              chk.style.cssText = "width:20px;height:20px;border-radius:4px;background:rgba(0,0,0,0.68);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;";
+            }
+            sw.addEventListener("click", () => {
+              picker.value = hex;
+              hexLbl.textContent = hex;
+              onPick(hex);
+            });
+          }
+        };
+      };
+
+      const renderPrimary = buildSwatchSection(
+        "Cor primária (linhas, ícones e destaques)",
+        () => api.primarySwatches,
+        () => curTheme.accent,
+        (hex) => {
+          broadcastTheme("apply", { mode: "color", presetName: "Custom", accent: hex, accent2: hex, colorizeImages: true });
+          curTheme = api.get();
+          curPreset = "Custom";
+          renderCardAppearance();
+          renderSwatches();
+        }
+      );
+
+      const renderSecondary = buildSwatchSection(
+        "Cor secundária (superfície discreta do navegador)",
+        () => (curAppearance === "light" ? api.secondaryLightSwatches : api.secondaryDarkSwatches),
+        () => (curAppearance === "light" ? curTheme.secondaryLight : curTheme.secondary),
+        (hex) => {
+          const patch = { mode: "color", presetName: "Custom" };
+          if (curAppearance === "light") patch.secondaryLight = hex;
+          else patch.secondary = hex;
+          broadcastTheme("apply", patch);
+          curTheme = api.get();
+          curPreset = "Custom";
+          renderCardAppearance();
+          renderSwatches();
+        }
+      );
+
+      renderSwatches = () => {
+        renderPrimary();
+        renderSecondary();
+      };
+
+      btnLight.addEventListener("click", () => {
+        curAppearance = "light";
+        broadcastTheme("setAppearance", "light");
+        curTheme = api.get();
+        syncAppBar();
+        renderCardAppearance();
+        renderSwatches();
+      });
+      btnDark.addEventListener("click", () => {
+        curAppearance = "dark";
+        broadcastTheme("setAppearance", "dark");
+        curTheme = api.get();
+        syncAppBar();
+        renderCardAppearance();
+        renderSwatches();
       });
 
-      const thStatus = el(doc, "p", { className: "rkp-hint", text: "Exporte, importe ou restaure seu tema personalizado em JSON." }, cTh);
-      const thAct = el(doc, "div", { className: "rkp-actions" }, cTh);
+      renderCardAppearance();
+      renderSwatches();
+
+      addToggle(customPanel, "Colorir emblema do guaxinim com a cor primária", curTheme.colorizeImages !== false, (v) => {
+        broadcastTheme("apply", { colorizeImages: !!v });
+        curTheme = api.get();
+      });
+      addSlider(customPanel, "Arredondamento", curTheme.radius ?? 10, 0, 18, "px", (v) => broadcastTheme("apply", { radius: v }));
+      addSlider(customPanel, "Glass Blur", curTheme.blur ?? 26, 0, 36, "px", (v) => broadcastTheme("apply", { blur: v }));
+      addSlider(customPanel, "Opacidade da barra", curTheme.opacity ?? 84, 45, 100, "%", (v) => broadcastTheme("apply", { opacity: v }));
+      addSlider(customPanel, "Desfoque do Wallpaper", curTheme.wpBlur ?? 0, 0, 24, "px", (v) => broadcastTheme("apply", { wpBlur: v }));
+      addSlider(customPanel, "Vinheta do Wallpaper", curTheme.wpVignette ?? 14, 0, 75, "%", (v) => broadcastTheme("apply", { wpVignette: v }));
+
+      const thStatus = el(doc, "p", { className: "rkp-hint", text: "Exporte, importe ou restaure seu tema personalizado em JSON." }, customPanel);
+      const thAct = el(doc, "div", { className: "rkp-actions" }, customPanel);
       el(doc, "button", { className: "rkp-btn", text: "Copiar JSON do Tema", type: "button" }, thAct)
         .addEventListener("click", () => {
           try {
             const clip = Cc["@mozilla.org/widget/clipboardhelper;1"].getService(Ci.nsIClipboardHelper);
-            clip.copyString(window.rKoonTheme.exportJson());
+            clip.copyString(api.exportJson());
             thStatus.textContent = "JSON do tema copiado para a área de transferência.";
           } catch (e) { thStatus.textContent = "Erro: " + e.message; }
         });
@@ -611,20 +754,27 @@
           try {
             const raw = win.prompt("Cole o JSON do tema rKoon:");
             if (!raw) return;
-            const next = window.rKoonTheme.importJson(raw);
+            const next = api.importJson(raw);
             broadcastTheme("apply", next);
-            modeBtns.forEach((b, idx) => b.classList.toggle("active", (idx === 1) === (next.mode === "color")));
-            for (const [k, inp] of Object.entries(colorInputs)) inp.value = next[k] || "#e4e4e7";
+            curTheme = api.get();
+            curPreset = curTheme.presetName || "Custom";
+            curAppearance = curTheme.appearance === "light" ? "light" : "dark";
+            syncAppBar();
+            renderCardAppearance();
+            renderSwatches();
             thStatus.textContent = "Tema importado e aplicado!";
           } catch (e) { thStatus.textContent = "JSON inválido: " + e.message; }
         });
-      el(doc, "button", { className: "rkp-btn", text: "Restaurar Obsidian Mono", type: "button" }, thAct)
+      el(doc, "button", { className: "rkp-btn", text: "Restaurar White Wolf (Mono)", type: "button" }, thAct)
         .addEventListener("click", () => {
           broadcastTheme("reset");
-          const next = window.rKoonTheme.get();
-          modeBtns.forEach((b, idx) => b.classList.toggle("active", idx === 0));
-          for (const [k, inp] of Object.entries(colorInputs)) inp.value = next[k] || "#e4e4e7";
-          thStatus.textContent = "Tema restaurado para Obsidian Mono.";
+          curTheme = api.get();
+          curPreset = "White Wolf";
+          curAppearance = "dark";
+          syncAppBar();
+          renderCardAppearance();
+          renderSwatches();
+          thStatus.textContent = "Tema restaurado para White Wolf (Mono).";
         });
     }
 

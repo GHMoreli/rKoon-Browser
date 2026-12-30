@@ -9,7 +9,7 @@ REPO = Path(__file__).resolve().parent.parent
 DIST = REPO / "dist"
 DIST.mkdir(parents=True, exist_ok=True)
 
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 ZIP_NAME = f"rKoon-Browser-v{VERSION}-source-bundle.zip"
 ZIP_PATH = DIST / ZIP_NAME
 SETUP_NAME = f"rKoon-Setup-v{VERSION}-x64.exe"
